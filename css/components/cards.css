@@ -1,0 +1,128 @@
+/* ── Stats grid ───────────────────────────────────── */
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:14px; margin-bottom:20px;
+}
+
+/* ── Stat card ────────────────────────────────────── */
+.stat-card {
+    background: var(--bg-surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    position:relative; overflow:hidden;
+    transition:var(--transition);
+    cursor:default;
+}
+
+/* Borde superior de color */
+.stat-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:1px;
+    background: var(--gradient-main);
+}
+
+/* Brillo de esquina */
+.stat-card::after {
+    content:'';
+    position:absolute; bottom:-40px; right:-40px;
+    width:100px; height:100px; border-radius:50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events:none;
+}
+
+.stat-card:hover {
+    border-color:var(--border-active);
+    transform:translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,212,255,0.1);
+}
+
+.stat-card.electric::after { background:radial-gradient(circle, rgba(0,212,255,0.08) 0%,transparent 70%); }
+.stat-card.purple::after   { background:radial-gradient(circle, rgba(124,58,237,0.08) 0%,transparent 70%); }
+.stat-card.success::after  { background:radial-gradient(circle, rgba(0,229,160,0.08) 0%,transparent 70%); }
+.stat-card.warning::after  { background:radial-gradient(circle, rgba(255,176,32,0.08) 0%,transparent 70%); }
+.stat-card.danger::after   { background:radial-gradient(circle, rgba(255,69,103,0.08) 0%,transparent 70%); }
+
+.stat-card.electric::before { background:linear-gradient(90deg,var(--cyan),var(--electric)); }
+.stat-card.purple::before   { background:linear-gradient(90deg,var(--purple),var(--magenta)); }
+.stat-card.success::before  { background:linear-gradient(90deg,var(--success),var(--cyan)); }
+.stat-card.warning::before  { background:linear-gradient(90deg,var(--warning),#ff6b35); }
+.stat-card.danger::before   { background:linear-gradient(90deg,var(--danger),var(--magenta)); }
+
+.stat-header {
+    display:flex; align-items:flex-start;
+    justify-content:space-between; margin-bottom:14px;
+}
+
+.stat-label {
+    font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.2px;
+    color:var(--text-muted);
+}
+
+.stat-icon {
+    width:30px; height:30px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg-surface3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    opacity:0.8;
+}
+.stat-icon svg { width:14px; height:14px; }
+
+.stat-value {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:36px; font-weight:800;
+    color:var(--text-bright);
+    line-height:1; letter-spacing:-1.5px; margin-bottom:8px;
+}
+
+.stat-footer {
+    display:flex; align-items:center;
+    gap:6px; font-size:11px; color:var(--text-muted);
+}
+
+/* ── Generic card ─────────────────────────────────── */
+.card {
+    background:var(--bg-surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+
+.card-header {
+    display:flex; align-items:center;
+    justify-content:space-between;
+    padding:14px 18px;
+    border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,0.015);
+}
+
+.card-header-left { display:flex; align-items:center; gap:10px; }
+
+.card-title {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:600;
+    color:var(--text-primary); letter-spacing:0.2px;
+}
+
+.card-count {
+    font-size:10px; color:var(--text-muted);
+    background:var(--bg-surface3);
+    padding:2px 8px; border-radius:10px;
+    border:1px solid var(--border); font-family:'JetBrains Mono',monospace;
+}
+
+.card-body { padding:18px; }
+
+/* ── Detail grid ──────────────────────────────────── */
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+.detail-item label {
+    display:block; font-size:10px; font-weight:600;
+    text-transform:uppercase; letter-spacing:1px;
+    color:var(--text-muted); margin-bottom:4px;
+}
+
+.detail-item span { font-size:13px; font-weight:500; color:var(--text-primary); }

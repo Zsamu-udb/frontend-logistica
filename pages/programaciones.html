@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Z-ROUTE — Programaciones</title>
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+<!-- ═══ APP LAYOUT ═══════════════════════════════════ -->
+<div class="app-wrapper">
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <span class="topbar-title">Programación de Viajes</span>
+            </div>
+            <div class="topbar-right">
+                <button class="btn btn-primary" id="btn-nuevo">
+                    + Programar Viaje
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="page-content">
+
+            <!-- Filtros -->
+            <div class="filters-bar">
+
+    <div class="form-group">
+        <label class="form-label">Conductor</label>
+        <select id="filter-conductor" class="form-control">
+            <option value="">Todos</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">Vehículo</label>
+        <select id="filter-vehiculo" class="form-control">
+            <option value="">Todos</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">Estado</label>
+        <select id="filter-estado" class="form-control">
+            <option value="">Todos</option>
+            <option value="programado">Programado</option>
+            <option value="en_transito">En Tránsito</option>
+            <option value="retrasado">Retrasado</option>
+            <option value="finalizado">Finalizado</option>
+            <option value="cancelado">Cancelado</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">Fecha de Salida</label>
+        <input
+            type="date"
+            id="filter-fecha"
+            class="form-control"
+        />
+    </div>
+
+    <div class="form-group" style="align-self:flex-end">
+        <button class="btn btn-secondary" id="btn-limpiar">
+            Limpiar Filtros
+        </button>
+    </div>
+
+</div>
+
+            <!-- Tabla -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-title">Viajes Programados</span>
+                        <span class="card-count" id="tabla-count">
+                            0 registro(s)
+                        </span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Conductor</th>
+                                <th>Vehículo</th>
+                                <th>Ruta</th>
+                                <th>Fecha Salida</th>
+                                <th>Llegada Est.</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body">
+                            <tr>
+                                <td colspan="8">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <span>Cargando...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODAL PROGRAMAR / REPROGRAMAR ════════════════ -->
+<div class="modal-overlay" id="modal-programacion">
+    <div class="modal modal-lg">
+
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" id="modal-prog-title">
+                    Programar Viaje
+                </div>
+                <div class="modal-subtitle">
+                    Complete todos los campos obligatorios (*)
+                </div>
+            </div>
+            <button class="modal-close"
+                onclick="Modal.close('modal-programacion')">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <form id="form-programacion" autocomplete="off">
+                <div class="form-grid">
+
+                    <!-- Conductor -->
+                    <div class="form-group col-full">
+                        <label class="form-label">Conductor *</label>
+                        <select class="form-control"
+                            data-field="conductor_id">
+                            <option value="">
+                                Cargando conductores...
+                            </option>
+                        </select>
+                        <div class="form-hint">
+                            Solo se muestran conductores disponibles.
+                        </div>
+                    </div>
+
+                    <!-- Vehículo -->
+                    <div class="form-group col-full">
+                        <label class="form-label">Vehículo *</label>
+                        <select class="form-control"
+                            data-field="vehiculo_id">
+                            <option value="">
+                                Cargando vehículos...
+                            </option>
+                        </select>
+                        <div class="form-hint">
+                            Solo se muestran vehículos disponibles.
+                        </div>
+                    </div>
+
+                    <!-- Ruta -->
+                    <div class="form-group col-full">
+                        <label class="form-label">Ruta *</label>
+                        <select class="form-control"
+                            data-field="ruta_id">
+                            <option value="">
+                                Cargando rutas...
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Fechas y hora -->
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Salida *</label>
+                        <input type="date" class="form-control"
+                            data-field="fecha_salida" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Hora de Salida *</label>
+                        <input type="time" class="form-control"
+                            data-field="hora_salida" />
+                    </div>
+
+                    <div class="form-group col-full">
+                        <label class="form-label">
+                            Fecha Estimada de Llegada *
+                        </label>
+                        <input type="date" class="form-control"
+                            data-field="fecha_estimada_llegada" />
+                    </div>
+
+                    <!-- Observaciones -->
+                    <div class="form-group col-full">
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control"
+                            data-field="observaciones"
+                            placeholder="Tipo de carga, instrucciones especiales...">
+                        </textarea>
+                    </div>
+
+                    <!-- Solo visible al reprogramar -->
+                    <div class="form-group col-full hidden"
+                        id="campo-estado">
+                        <label class="form-label">Estado</label>
+                        <select class="form-control" data-field="estado">
+                            <option value="programado">Programado</option>
+                            <option value="en_transito">En Tránsito</option>
+                            <option value="retrasado">Retrasado</option>
+                            <option value="finalizado">Finalizado</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary"
+                onclick="Modal.close('modal-programacion')">
+                Cancelar
+            </button>
+            <button class="btn btn-primary" id="btn-guardar"
+                onclick="ProgramacionesModule.guardar()">
+                Programar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ═══ SCRIPTS ══════════════════════════════════════ -->
+<script src="../js/core/app.js"></script>
+<script src="../js/core/auth.guard.js"></script>
+<script src="../js/core/router.js"></script>
+<script src="../js/utils/format.utils.js"></script>
+<script src="../js/utils/ui.utils.js"></script>
+<script src="../js/utils/sidebar.utils.js"></script>
+<script src="../js/services/api.service.js"></script>
+<script src="../js/services/auth.service.js"></script>
+<script src="../js/services/conductores.service.js"></script>
+<script src="../js/services/vehiculos.service.js"></script>
+<script src="../js/services/rutas.service.js"></script>
+<script src="../js/services/programaciones.service.js"></script>
+<script src="../js/modules/programaciones.module.js"></script>
+
+</body>
+</html>

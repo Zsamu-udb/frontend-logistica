@@ -1,0 +1,79 @@
+.table-wrapper { overflow-x:auto; }
+
+table { width:100%; border-collapse:collapse; font-size:13px; }
+
+thead tr {
+    background:rgba(0,212,255,0.03);
+    border-bottom:1px solid var(--border);
+}
+
+th {
+    padding:10px 16px; text-align:left;
+    font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.2px;
+    color:var(--text-muted); white-space:nowrap;
+}
+
+td {
+    padding:12px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    color:var(--text-secondary); vertical-align:middle;
+}
+
+tr:last-child td { border-bottom:none; }
+
+tbody tr { transition:var(--transition); }
+
+tbody tr:hover td {
+    background:rgba(0,212,255,0.03);
+    color:var(--text-primary);
+}
+
+.td-bold  { font-weight:600; color:var(--text-primary); }
+
+.td-mono  {
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--cyan);
+    letter-spacing:-0.3px;
+}
+
+.td-actions { display:flex; gap:6px; align-items:center; }
+
+/* ── Loading state ────────────────────────────────── */
+.loading-state {
+    display:flex; align-items:center; justify-content:center;
+    gap:10px; padding:48px 20px;
+    color:var(--text-muted); font-size:13px;
+}
+
+.spinner {
+    width:18px; height:18px;
+    border:2px solid rgba(0,212,255,0.15);
+    border-top-color:var(--cyan);
+    border-radius:50%;
+    animation:spin 0.7s linear infinite; flex-shrink:0;
+}
+
+.spinner-sm { width:14px; height:14px; }
+
+/* ── Empty state ──────────────────────────────────── */
+.empty-state {
+    text-align:center; padding:56px 20px;
+}
+
+.empty-state .empty-icon {
+    width:48px; height:48px; margin:0 auto 16px;
+    background:var(--bg-surface3);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center;
+}
+.empty-state .empty-icon svg { width:22px; height:22px; opacity:0.4; }
+
+.empty-state h3 {
+    font-size:14px; font-weight:600;
+    color:var(--text-secondary); margin-bottom:5px;
+}
+.empty-state p { font-size:12px; color:var(--text-muted); }
+
+@keyframes spin { to { transform:rotate(360deg); } }

@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════
+   Z-ROUTE — Typography (Cyberpunk)
+   ═══════════════════════════════════════════════════ */
+
+h1,h2,h3,h4,h5,h6 {
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; line-height:1.2;
+    color:var(--text-bright);
+}
+h1 { font-size:32px; letter-spacing:-0.5px; }
+h2 { font-size:26px; letter-spacing:-0.3px; }
+h3 { font-size:20px; }
+h4 { font-size:17px; }
+h5 { font-size:15px; }
+h6 { font-size:13px; }
+
+p      { color:var(--text-secondary); line-height:1.7; }
+small  { font-size:12px; color:var(--text-muted); }
+strong { font-weight:600; color:var(--text-primary); }
+
+/* ── Page title ───────────────────────────────────── */
+.page-title {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px; font-weight:700;
+    color:var(--text-bright); letter-spacing:-0.2px;
+}
+.page-subtitle { font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+/* ── Section title ────────────────────────────────── */
+.section-title {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:600;
+    color:var(--text-primary); letter-spacing:0.2px;
+}
+
+/* ── Labels ───────────────────────────────────────── */
+.label-xs {
+    font-size:9px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--text-muted);
+}
+.label-sm {
+    font-size:10px; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.2px;
+    color:var(--text-muted);
+}
+
+/* ── Stat numbers ─────────────────────────────────── */
+.stat-number {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:36px; font-weight:800;
+    color:var(--text-bright);
+    line-height:1; letter-spacing:-1.5px;
+}
+.stat-number-sm {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px; font-weight:700;
+    color:var(--text-bright); letter-spacing:-0.5px;
+}
+
+/* ── Monospace ────────────────────────────────────── */
+.mono {
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--cyan);
+    letter-spacing:-0.3px;
+}
+
+/* ── Brand text ───────────────────────────────────── */
+.brand-text {
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:800; letter-spacing:-0.5px;
+    background:var(--gradient-main);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* ── Gradient text ────────────────────────────────── */
+.text-gradient {
+    background:var(--gradient-main);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* ── Dividers ─────────────────────────────────────── */
+.divider {
+    height:1px; background:var(--border); margin:14px 0;
+}
+.divider-text {
+    display:flex; align-items:center;
+    gap:10px; color:var(--text-muted);
+    font-size:11px; margin:14px 0;
+}
+.divider-text::before,
+.divider-text::after {
+    content:''; flex:1; height:1px;
+    background:var(--border);
+}
+
+/* ── Truncate ─────────────────────────────────────── */
+.text-truncate {
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}

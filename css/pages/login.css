@@ -1,0 +1,128 @@
+.login-page {
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg-dark); position:relative; overflow:hidden;
+}
+
+/* ── Grid de fondo ────────────────────────────────── */
+.login-bg {
+    position:absolute; inset:0;
+    overflow:hidden; pointer-events:none;
+}
+
+.login-bg-grid {
+    position:absolute; inset:0;
+    background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* Orbs de color */
+.login-bg-orb {
+    position:absolute; border-radius:50%;
+    filter:blur(100px); opacity:0.2;
+    animation:orbFloat 10s ease-in-out infinite;
+}
+.login-bg-orb:nth-child(2) {
+    width:500px; height:500px;
+    background:radial-gradient(circle, #00d4ff, transparent 70%);
+    top:-100px; left:-100px; animation-delay:0s;
+}
+.login-bg-orb:nth-child(3) {
+    width:400px; height:400px;
+    background:radial-gradient(circle, #7c3aed, transparent 70%);
+    bottom:-80px; right:-80px; animation-delay:4s;
+}
+.login-bg-orb:nth-child(4) {
+    width:250px; height:250px;
+    background:radial-gradient(circle, #d946ef, transparent 70%);
+    top:40%; left:60%; animation-delay:2s; opacity:0.12;
+}
+
+/* Línea horizontal decorativa */
+.login-bg-line {
+    position:absolute; top:50%; left:0; right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(0,212,255,0.15), transparent);
+    transform:translateY(-50%);
+}
+
+/* ── Box ──────────────────────────────────────────── */
+.login-box {
+    position:relative; z-index:2;
+    background:rgba(13,17,23,0.9);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius-xl);
+    padding:40px 36px;
+    width:100%; max-width:400px;
+    backdrop-filter:blur(30px);
+    box-shadow:
+        0 0 0 1px rgba(0,212,255,0.06),
+        0 24px 80px rgba(0,0,0,0.6),
+        0 0 100px rgba(0,212,255,0.05);
+    animation:loginBoxIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ── Logo ─────────────────────────────────────────── */
+.login-logo { text-align:center; margin-bottom:32px; }
+
+.login-logo-icon {
+    width:52px; height:52px;
+    background:var(--gradient-main);
+    border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 16px;
+    box-shadow:0 0 30px var(--cyan-glow), 0 0 60px rgba(124,58,237,0.15);
+}
+.login-logo-icon svg { width:26px; height:26px; }
+
+.login-logo h1 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px; font-weight:800; letter-spacing:3px;
+    background:var(--gradient-main);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+.login-logo p { font-size:12px; color:var(--text-muted); margin-top:5px; letter-spacing:0.5px; }
+
+/* ── Form ─────────────────────────────────────────── */
+.login-form .form-control {
+    background:rgba(255,255,255,0.04);
+    border-color:rgba(255,255,255,0.08);
+    padding:11px 13px; font-size:14px;
+}
+.login-form .form-control:focus { background:rgba(255,255,255,0.06); }
+.login-form .btn-primary { padding:12px; font-size:14px; letter-spacing:0.5px; margin-top:4px; }
+
+/* ── Error ────────────────────────────────────────── */
+.login-error {
+    background:var(--danger-bg);
+    border:1px solid rgba(255,69,103,0.2);
+    border-radius:var(--radius-sm);
+    padding:10px 13px; font-size:12px;
+    color:var(--danger);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:16px;
+}
+
+/* ── Footer ───────────────────────────────────────── */
+.login-footer {
+    text-align:center; margin-top:24px;
+    font-size:11px; color:var(--text-muted);
+    letter-spacing:0.3px;
+}
+
+@keyframes orbFloat {
+    0%,100% { transform:translate(0,0) scale(1); }
+    33%      { transform:translate(15px,-15px) scale(1.03); }
+    66%      { transform:translate(-10px,10px) scale(0.98); }
+}
+
+@keyframes loginBoxIn {
+    from { opacity:0; transform:translateY(20px) scale(0.97); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+}

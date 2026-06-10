@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Z-ROUTE — Vehículos</title>
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+<!-- ═══ APP LAYOUT ═══════════════════════════════════ -->
+<div class="app-wrapper">
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <span class="topbar-title">Vehículos</span>
+            </div>
+            <div class="topbar-right">
+                <button class="btn btn-primary" id="btn-nuevo">
+                    + Nuevo Vehículo
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="page-content">
+
+            <!-- Filtros -->
+            <div class="filters-bar">
+                <div class="form-group">
+                    <label class="form-label">Placa</label>
+                    <input type="text" id="filter-placa"
+                        class="form-control"
+                        placeholder="Buscar por placa..." />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tipo</label>
+                    <input type="text" id="filter-tipo"
+                        class="form-control"
+                        placeholder="Buscar por tipo..." />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Estado</label>
+                    <select id="filter-estado" class="form-control">
+                        <option value="">Todos</option>
+                        <option value="disponible">Disponible</option>
+                        <option value="en_ruta">En Ruta</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tabla -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-title">Flota de Vehículos</span>
+                        <span class="card-count" id="tabla-count">
+                            0 registro(s)
+                        </span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Tipo</th>
+                                <th>Marca / Modelo</th>
+                                <th>Capacidad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <span>Cargando...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ═══ MODAL CREAR / EDITAR ═════════════════════════ -->
+<div class="modal-overlay" id="modal-vehiculo">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div class="modal-title" id="modal-vehiculo-title">
+                Nuevo Vehículo
+            </div>
+            <button class="modal-close"
+                onclick="Modal.close('modal-vehiculo')">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <form id="form-vehiculo" autocomplete="off">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label class="form-label">Placa *</label>
+                        <input type="text" class="form-control"
+                            data-field="placa"
+                            placeholder="Ej: ABC123"
+                            style="text-transform:uppercase" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Vehículo *</label>
+                        <select class="form-control"
+                            data-field="tipo_vehiculo">
+                            <option value="">Seleccionar...</option>
+                            <option value="Camion">Camión</option>
+                            <option value="Furgon">Furgón</option>
+                            <option value="Tractomula">Tractomula</option>
+                            <option value="Camioneta">Camioneta</option>
+                            <option value="Volqueta">Volqueta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Marca *</label>
+                        <input type="text" class="form-control"
+                            data-field="marca"
+                            placeholder="Ej: Chevrolet" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Modelo (año) *</label>
+                        <input type="text" class="form-control"
+                            data-field="modelo"
+                            placeholder="Ej: 2022" />
+                    </div>
+
+                    <div class="form-group col-full">
+                        <label class="form-label">
+                            Capacidad de Carga (kg) *
+                        </label>
+                        <input type="number" class="form-control"
+                            data-field="capacidad_carga"
+                            placeholder="Ej: 5000"
+                            min="1" step="0.01" />
+                    </div>
+
+                    <!-- Solo visible al editar -->
+                    <div class="form-group col-full hidden"
+                        id="campo-estado">
+                        <label class="form-label">Estado</label>
+                        <select class="form-control" data-field="estado">
+                            <option value="disponible">Disponible</option>
+                            <option value="en_ruta">En Ruta</option>
+                            <option value="mantenimiento">Mantenimiento</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary"
+                onclick="Modal.close('modal-vehiculo')">
+                Cancelar
+            </button>
+            <button class="btn btn-primary" id="btn-guardar"
+                onclick="VehiculosModule.guardar()">
+                Crear Vehículo
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ═══ MODAL CAMBIAR ESTADO ═════════════════════════ -->
+<div class="modal-overlay" id="modal-estado">
+    <div class="modal modal-sm">
+
+        <div class="modal-header">
+            <div class="modal-title">Cambiar Estado</div>
+            <button class="modal-close"
+                onclick="Modal.close('modal-estado')">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label">Nuevo Estado</label>
+                <select id="estado-select" class="form-control">
+                    <option value="disponible">Disponible</option>
+                    <option value="en_ruta">En Ruta</option>
+                    <option value="mantenimiento">Mantenimiento</option>
+                    <option value="inactivo">Inactivo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary"
+                onclick="Modal.close('modal-estado')">
+                Cancelar
+            </button>
+            <button class="btn btn-primary" id="btn-confirmar-estado">
+                Confirmar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ═══ SCRIPTS ══════════════════════════════════════ -->
+<script src="../js/core/app.js"></script>
+<script src="../js/core/auth.guard.js"></script>
+<script src="../js/core/router.js"></script>
+<script src="../js/utils/format.utils.js"></script>
+<script src="../js/utils/ui.utils.js"></script>
+<script src="../js/utils/sidebar.utils.js"></script>
+<script src="../js/services/api.service.js"></script>
+<script src="../js/services/auth.service.js"></script>
+<script src="../js/services/vehiculos.service.js"></script>
+<script src="../js/modules/vehiculos.module.js"></script>
+
+</body>
+</html>

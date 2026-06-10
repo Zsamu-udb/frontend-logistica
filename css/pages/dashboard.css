@@ -1,0 +1,61 @@
+.dashboard-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px; margin-top:20px;
+}
+.dashboard-grid .col-full { grid-column:1/-1; }
+
+/* ── Welcome banner ───────────────────────────────── */
+.welcome-banner {
+    background:var(--bg-surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    display:flex; align-items:center;
+    justify-content:space-between;
+    position:relative; overflow:hidden;
+    margin-bottom:20px;
+}
+
+.welcome-banner::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:var(--gradient-main);
+}
+
+.welcome-banner::after {
+    content:''; position:absolute;
+    top:-60px; right:-60px;
+    width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(0,212,255,0.05), transparent 70%);
+    pointer-events:none;
+}
+
+.welcome-text h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px; font-weight:700;
+    color:var(--text-bright); margin-bottom:3px;
+}
+.welcome-text p { font-size:12px; color:var(--text-muted); }
+
+.welcome-time {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px; font-weight:800;
+    color:var(--cyan); letter-spacing:-1px;
+    text-shadow:0 0 20px var(--cyan-glow);
+}
+.welcome-date { font-size:11px; color:var(--text-muted); text-align:right; margin-top:2px; }
+
+/* ── Route animation ──────────────────────────────── */
+.route-line {
+    height:2px; background:var(--bg-surface3);
+    border-radius:2px; overflow:hidden; margin:8px 0;
+    position:relative;
+}
+.route-line::after {
+    content:''; position:absolute;
+    top:0; left:-40%; width:40%; height:100%;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation:routeTravel 2.5s ease-in-out infinite;
+}
+
+@keyframes routeTravel { from{left:-40%} to{left:100%} }
