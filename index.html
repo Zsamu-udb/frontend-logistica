@@ -1,14 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Z-ROUTE — Acceso</title>
+    <title>Z-ROUTE - Acceso</title>
     <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
 
-<!-- ═══ LOGIN PAGE ═══════════════════════════════════ -->
+<button class="theme-toggle login-theme-toggle" type="button" title="Cambiar tema" onclick="App.theme.toggle()">
+    <span data-theme-icon></span>
+</button>
+
+<!-- === LOGIN PAGE =================================== -->
 <div class="login-page">
 
     <!-- Fondo animado -->
@@ -44,7 +48,7 @@
 
         <!-- Error -->
         <div id="login-error" class="login-error hidden">
-            <span>⚠</span>
+            <span>!</span>
             <span id="login-error-msg">Error al iniciar sesión.</span>
         </div>
 
@@ -69,7 +73,7 @@
                     type="password"
                     id="input-contrasena"
                     class="form-control"
-                    placeholder="••••••••"
+                    placeholder="Ingresa tu contraseña"
                     required
                 />
             </div>
@@ -91,7 +95,7 @@
     </div>
 </div>
 
-<!-- ═══ SCRIPTS — orden obligatorio ══════════════════ -->
+<!-- === SCRIPTS - orden obligatorio ================== -->
 <script src="js/core/app.js"></script>
 <script src="js/core/auth.guard.js"></script>
 <script src="js/core/router.js"></script>
@@ -103,7 +107,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Si ya tiene sesión activa → dashboard
+    // Si ya tiene sesión activa -> dashboard
     if (AuthGuard.isLogged()) {
         AuthGuard.redirectToDashboard();
         return;
@@ -116,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputUser   = document.getElementById('input-usuario');
     const inputPass   = document.getElementById('input-contrasena');
 
-    // ── Helpers ──────────────────────────────────────
+    // -- Helpers --------------------------------------
     function showError(msg) {
         errorMsg.textContent = msg;
         errorEl.classList.remove('hidden');
@@ -131,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnLogin.textContent = loading ? 'Verificando...' : 'Ingresar al Sistema';
     }
 
-    // ── Submit ────────────────────────────────────────
+    // -- Submit ----------------------------------------
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideError();
@@ -150,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (res?.ok && res.data?.success) {
             AuthGuard.setSession(res.data.data.token, res.data.data.usuario);
-            btnLogin.textContent = '✓ Acceso concedido';
+            btnLogin.textContent = 'Acceso concedido';
             setTimeout(() => AuthGuard.redirectToDashboard(), 400);
         } else {
             showError(res?.data?.message || 'Credenciales incorrectas.');
@@ -160,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ── Enter en usuario pasa al password ────────────
+    // -- Enter en usuario pasa al password ------------
     inputUser.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -168,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // ── Ocultar error al escribir ─────────────────────
+    // -- Ocultar error al escribir ---------------------
     inputUser.addEventListener('input', hideError);
     inputPass.addEventListener('input', hideError);
 
@@ -177,3 +181,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </body>
 </html>
+
+

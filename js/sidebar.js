@@ -7,12 +7,12 @@ function renderSidebar(activePage) {
     { section: 'General' },
     { page: 'dashboard',     icon: '◈', label: 'Dashboard' },
     { section: 'Gestión' },
-    { page: 'conductores',   icon: '👤', label: 'Conductores' },
-    { page: 'vehiculos',     icon: '🚛', label: 'Vehículos' },
-    { page: 'rutas',         icon: '🗺', label: 'Rutas' },
+    { page: 'conductores',   icon: '', label: 'Conductores' },
+    { page: 'vehiculos',     icon: '', label: 'Vehículos' },
+    { page: 'rutas',         icon: '', label: 'Rutas' },
     { section: 'Operaciones' },
     { page: 'programaciones',icon: '📅', label: 'Programaciones' },
-    { page: 'viajes',        icon: '📡', label: 'Seguimiento' },
+    { page: 'viajes',        icon: '', label: 'Seguimiento' },
   ];
 
   // Calcular ruta relativa al root

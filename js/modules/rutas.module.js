@@ -39,7 +39,7 @@ const RutasModule = {
         document.getElementById('tabla-count').textContent = `${lista.length} registro(s)`;
 
         if (lista.length === 0) {
-            Loading.empty(tbody, 'Sin rutas', 'No hay rutas configuradas aún.', '🗺️');
+            Loading.empty(tbody, 'Sin rutas', 'No hay rutas configuradas aún.');
             return;
         }
 

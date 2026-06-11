@@ -27,7 +27,7 @@ const Router = {
     // ─── PÁGINA ACTUAL ────────────────────────────
     current() {
         const path = window.location.pathname;
-        const file = path.split('/').pop().replace('.html', '');
+        const file = path.split('/').pop().replace('.html');
         return file || 'dashboard';
     },
 

@@ -1,4 +1,4 @@
-const Icons = {
+﻿const Icons = {
     dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
     conductores: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,
     vehiculos: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="9" width="22" height="9" rx="2"/><path d="M5 9V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>`,
@@ -10,6 +10,45 @@ const Icons = {
 };
 
 const Sidebar = {
+
+    pageMeta: {
+        dashboard: {
+            title: 'Centro de control',
+            eyebrow: 'Resumen operativo',
+            copy: 'Monitorea flota, conductores, rutas y viajes activos en una sola vista.',
+            chips: ['Operación diaria', 'Indicadores', 'Seguimiento']
+        },
+        conductores: {
+            title: 'Gestión de conductores',
+            eyebrow: 'Talento operativo',
+            copy: 'Administra licencias, estados y disponibilidad del equipo conductor.',
+            chips: ['Disponibilidad', 'Licencias', 'Estados']
+        },
+        vehiculos: {
+            title: 'Control de flota',
+            eyebrow: 'Activos de transporte',
+            copy: 'Consulta capacidad, estado operativo y datos clave de cada vehículo.',
+            chips: ['Flota', 'Capacidad', 'Mantenimiento']
+        },
+        rutas: {
+            title: 'Mapa de rutas',
+            eyebrow: 'Planeación logística',
+            copy: 'Define origen, destino, distancia y tiempos estimados para la operación.',
+            chips: ['Origen / destino', 'Distancias', 'Tiempos']
+        },
+        programaciones: {
+            title: 'Programación de viajes',
+            eyebrow: 'Asignación operativa',
+            copy: 'Cruza conductor, vehículo y ruta para planificar salidas sin fricción.',
+            chips: ['Asignaciones', 'Fechas', 'Estados']
+        },
+        viajes: {
+            title: 'Seguimiento de viajes',
+            eyebrow: 'Control en ruta',
+            copy: 'Registra novedades, retrasos y cierres de operación desde un historial claro.',
+            chips: ['Historial', 'Novedades', 'Cierre']
+        },
+    },
 
     navItems: [
         { type:'section', label:'General' },
@@ -73,6 +112,10 @@ const Sidebar = {
                             <div class="user-role">${userRole}</div>
                         </div>
                     </div>
+                    <button class="theme-row" id="btn-theme" type="button" title="Cambiar tema">
+                        <span data-theme-icon></span>
+                        <span data-theme-label>Modo claro</span>
+                    </button>
                     <button class="btn-logout" id="btn-logout">
                         ${Icons.logout}
                         Cerrar Sesión
@@ -80,9 +123,36 @@ const Sidebar = {
                 </div>
             </aside>`;
 
+        document.getElementById('btn-theme')?.addEventListener('click', () => App.theme.toggle());
+        App.theme.apply();
         document.getElementById('btn-logout')?.addEventListener('click', () => this._logout());
+        this._decoratePage(activePage);
     },
 
+    _decoratePage(activePage) {
+        document.body.classList.add(`page-${activePage}`);
+        const content = document.querySelector('.page-content');
+        if (!content || content.querySelector('.module-hero')) return;
+
+        const meta = this.pageMeta?.[activePage];
+        if (!meta || activePage === 'dashboard') return;
+
+        const hero = document.createElement('section');
+        hero.className = 'module-hero';
+        hero.innerHTML = `
+            <div class="module-hero-main">
+                <span class="module-eyebrow">${meta.eyebrow}</span>
+                <h1>${meta.title}</h1>
+                <p>${meta.copy}</p>
+                <div class="module-route-line" aria-hidden="true">
+                    <span></span><i></i><span></span><i></i><span></span>
+                </div>
+            </div>
+            <div class="module-hero-panel">
+                ${meta.chips.map(chip => `<span>${chip}</span>`).join('')}
+            </div>`;
+        content.prepend(hero);
+    },
     async _logout() {
         try { await ApiService.post(`${App.config.apis.auth}/logout`, {}); } catch(e) {}
         finally {
@@ -91,3 +161,5 @@ const Sidebar = {
         }
     },
 };
+
+

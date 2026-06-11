@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Z-ROUTE — Dashboard</title>
+    <title>Z-ROUTE - Dashboard</title>
     <link rel="stylesheet" href="../css/main.css" />
 </head>
 <body>
 
-<!-- ═══ APP LAYOUT ═══════════════════════════════════ -->
+<!-- Section -->
 <div class="app-wrapper">
 
     <!-- Sidebar -->
@@ -50,31 +50,31 @@
                 <div class="stat-card electric">
                     <div class="stat-header">
                         <span class="stat-label">Conductores</span>
-                        <span class="stat-icon">👤</span>
+                        <span class="stat-icon">CO</span>
                     </div>
-                    <div class="stat-value" id="stat-conductores">—</div>
+                    <div class="stat-value" id="stat-conductores">-</div>
                     <div class="stat-footer">
-                        <span id="stat-conductores-disp" class="text-success fw-600">— disponibles</span>
+                        <span id="stat-conductores-disp" class="text-success fw-600">- disponibles</span>
                     </div>
                 </div>
 
                 <div class="stat-card success">
                     <div class="stat-header">
                         <span class="stat-label">Vehículos</span>
-                        <span class="stat-icon">🚛</span>
+                        <span class="stat-icon">VH</span>
                     </div>
-                    <div class="stat-value" id="stat-vehiculos">—</div>
+                    <div class="stat-value" id="stat-vehiculos">-</div>
                     <div class="stat-footer">
-                        <span id="stat-vehiculos-disp" class="text-success fw-600">— disponibles</span>
+                        <span id="stat-vehiculos-disp" class="text-success fw-600">- disponibles</span>
                     </div>
                 </div>
 
                 <div class="stat-card purple">
                     <div class="stat-header">
                         <span class="stat-label">Rutas</span>
-                        <span class="stat-icon">🗺️</span>
+                        <span class="stat-icon">RT</span>
                     </div>
-                    <div class="stat-value" id="stat-rutas">—</div>
+                    <div class="stat-value" id="stat-rutas">-</div>
                     <div class="stat-footer">
                         <span class="text-muted">configuradas</span>
                     </div>
@@ -83,11 +83,11 @@
                 <div class="stat-card warning">
                     <div class="stat-header">
                         <span class="stat-label">Viajes Activos</span>
-                        <span class="stat-icon">📡</span>
+                        <span class="stat-icon">VG</span>
                     </div>
-                    <div class="stat-value" id="stat-activos">—</div>
+                    <div class="stat-value" id="stat-activos">-</div>
                     <div class="stat-footer">
-                        <span id="stat-retrasados" class="text-warning fw-600">— retrasados</span>
+                        <span id="stat-retrasados" class="text-warning fw-600">- retrasados</span>
                     </div>
                 </div>
 
@@ -103,7 +103,7 @@
                             <span class="card-title">Conductores Disponibles</span>
                         </div>
                         <a href="conductores.html" class="btn btn-ghost btn-sm">
-                            Ver todos →
+                            Ver todos ->
                         </a>
                     </div>
                     <div id="dash-conductores">
@@ -121,7 +121,7 @@
                             <span class="card-title">Vehículos Disponibles</span>
                         </div>
                         <a href="vehiculos.html" class="btn btn-ghost btn-sm">
-                            Ver todos →
+                            Ver todos ->
                         </a>
                     </div>
                     <div id="dash-vehiculos">
@@ -140,7 +140,7 @@
                             <span class="card-count" id="viajes-count">0</span>
                         </div>
                         <a href="programaciones.html" class="btn btn-ghost btn-sm">
-                            Ver todos →
+                            Ver todos ->
                         </a>
                     </div>
                     <div id="dash-viajes">
@@ -159,7 +159,7 @@
 <!-- Toast -->
 <div id="toast-container" class="toast-container"></div>
 
-<!-- ═══ SCRIPTS ══════════════════════════════════════ -->
+<!-- Section -->
 <script src="../js/core/app.js"></script>
 <script src="../js/core/auth.guard.js"></script>
 <script src="../js/core/router.js"></script>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]);
 });
 
-// ── STATS ──────────────────────────────────────────────
+// Section
 async function loadStats() {
     const [rCond, rVeh, rRutas, rProg] = await Promise.all([
         ConductoresService.getAll(),
@@ -234,14 +234,14 @@ async function loadStats() {
     document.getElementById('stat-retrasados').textContent       = `${retrasados} retrasados`;
 }
 
-// ── CONDUCTORES DISPONIBLES ────────────────────────────
+// Section
 async function loadConductores() {
     const el   = document.getElementById('dash-conductores');
     const res  = await ConductoresService.getAll({ estado: 'disponible' });
     const lista = res?.data?.data || [];
 
     if (lista.length === 0) {
-        Loading.empty(el, 'Sin conductores disponibles', '', '👤');
+        Loading.empty(el, 'Sin conductores disponibles');
         return;
     }
 
@@ -267,14 +267,14 @@ async function loadConductores() {
         </table>`;
 }
 
-// ── VEHÍCULOS DISPONIBLES ──────────────────────────────
+// Section
 async function loadVehiculos() {
     const el    = document.getElementById('dash-vehiculos');
     const res   = await VehiculosService.getAll({ estado: 'disponible' });
     const lista = res?.data?.data || [];
 
     if (lista.length === 0) {
-        Loading.empty(el, 'Sin vehículos disponibles', '', '🚛');
+        Loading.empty(el, 'Sin vehículos disponibles');
         return;
     }
 
@@ -301,7 +301,7 @@ async function loadVehiculos() {
         </table>`;
 }
 
-// ── VIAJES EN CURSO ────────────────────────────────────
+// Section
 async function loadViajes() {
     const el    = document.getElementById('dash-viajes');
     const res   = await ProgramacionesService.getAll();
@@ -313,7 +313,7 @@ async function loadViajes() {
 
     if (lista.length === 0) {
         Loading.empty(el, 'Sin viajes activos',
-            'No hay viajes en curso en este momento.', '📡');
+            'No hay viajes en curso en este momento.');
         return;
     }
 
@@ -349,7 +349,7 @@ async function loadViajes() {
                             </td>
                             <td>
                                 ${p.ruta
-                                    ? `${p.ruta.ciudad_origen} → ${p.ruta.ciudad_destino}`
+                                    ? `${p.ruta.ciudad_origen} -> ${p.ruta.ciudad_destino}`
                                     : `<span class="text-muted">ID ${p.ruta_id}</span>`}
                             </td>
                             <td>${Format.datetime(p.fecha_salida, p.hora_salida)}</td>
@@ -364,3 +364,6 @@ async function loadViajes() {
 
 </body>
 </html>
+
+
+

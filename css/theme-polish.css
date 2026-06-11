@@ -1,0 +1,145 @@
+﻿body {
+    background:
+        radial-gradient(circle at top left, var(--cyan-glow-lg), transparent 34rem),
+        linear-gradient(180deg, var(--bg-dark), var(--bg-surface2));
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.app-wrapper,
+.main-content {
+    background: transparent;
+}
+
+.sidebar {
+    background: var(--gradient-sidebar);
+    box-shadow: var(--shadow-md);
+}
+
+.topbar {
+    background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    box-shadow: 0 1px 0 var(--border), var(--shadow-sm);
+}
+
+.page-content {
+    max-width: 1480px;
+    width: 100%;
+}
+
+.card,
+.stat-card,
+.filters-bar,
+.login-box,
+.modal,
+.table-shell {
+    background: var(--bg-elevated, var(--bg-surface));
+    box-shadow: var(--shadow-sm);
+}
+
+.card,
+.stat-card,
+.filters-bar,
+.table-wrapper,
+.modal,
+.login-box {
+    border-color: var(--border);
+}
+
+.card:hover,
+.table-wrapper:hover,
+.filters-bar:hover {
+    border-color: var(--border-bright);
+}
+
+.table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated, var(--bg-surface));
+    box-shadow: var(--shadow-sm);
+}
+
+thead tr {
+    background: var(--gradient-subtle);
+}
+
+td {
+    border-bottom-color: var(--border);
+}
+
+tbody tr:hover td {
+    background: var(--row-hover);
+}
+
+.form-control,
+.search-input,
+.filter-select {
+    background-color: var(--bg-surface2);
+    border-color: var(--border-bright);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.form-control:hover:not(:focus),
+.search-input:hover:not(:focus),
+.filter-select:hover:not(:focus) {
+    border-color: var(--border-active);
+}
+
+.btn-primary {
+    color: #fff;
+    box-shadow: var(--shadow-cyan);
+}
+
+html[data-theme="dark"] .btn-primary {
+    color: #06101a;
+}
+
+.status-dot,
+.card-count,
+.stat-icon,
+.empty-state .empty-icon {
+    background: var(--bg-surface3);
+    border-color: var(--border);
+}
+
+.login-page {
+    background:
+        radial-gradient(circle at 18% 14%, var(--cyan-glow-lg), transparent 24rem),
+        radial-gradient(circle at 82% 80%, var(--purple-glow), transparent 28rem),
+        var(--bg-dark);
+}
+
+.login-bg-grid {
+    background-image:
+        linear-gradient(var(--hero-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+}
+
+.login-form .form-control {
+    background: var(--bg-surface2);
+    border-color: var(--border-bright);
+}
+
+.login-form .form-control:focus {
+    background: var(--bg-surface);
+}
+
+html[data-theme="light"] .brand-logo,
+html[data-theme="light"] .login-logo-icon,
+html[data-theme="light"] .user-avatar {
+    color: #fff;
+    box-shadow: var(--shadow-cyan);
+}
+
+html[data-theme="light"] .nav-link.active {
+    background: rgba(0,126,167,0.09);
+}
+
+html[data-theme="light"] .login-bg-orb {
+    opacity: .12;
+}
+
+@media (max-width: 760px) {
+    .theme-toggle.login-theme-toggle {
+        top: 12px;
+        right: 12px;
+    }
+}

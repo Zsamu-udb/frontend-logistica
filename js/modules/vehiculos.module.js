@@ -44,7 +44,7 @@ const VehiculosModule = {
         document.getElementById('tabla-count').textContent = `${lista.length} registro(s)`;
 
         if (lista.length === 0) {
-            Loading.empty(tbody, 'Sin vehículos', 'No hay vehículos que coincidan con los filtros.', '🚛');
+            Loading.empty(tbody, 'Sin vehículos', 'No hay vehículos que coincidan con los filtros.');
             return;
         }
 

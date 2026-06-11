@@ -1,11 +1,12 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — main.css
+﻿/* ===================================================
+   Z-ROUTE - main.css
    Importa todos los estilos en orden correcto
-   ═══════════════════════════════════════════════════ */
+   =================================================== */
 
 /* 1. Base */
 @import url('./base/reset.css');
 @import url('./base/typography.css');
+@import url('./theme.css');
 
 /* 2. Components */
 @import url('./components/sidebar.css');
@@ -22,3 +23,6 @@
 /* 3. Pages */
 @import url('./pages/login.css');
 @import url('./pages/dashboard.css');
+@import url('./theme-polish.css');
+@import url('./theme-full.css');
+@import url('./theme-experience.css');
