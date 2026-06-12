@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — api.service.js
-   Wrapper de fetch — maneja token, errores y JSON
-   ═══════════════════════════════════════════════════ */
-
 const ApiService = {
 
     // ─── REQUEST BASE ─────────────────────────────
@@ -31,7 +26,7 @@ const ApiService = {
             }
 
             return {
-                ok:     res.ok,
+                ok: res.ok,
                 status: res.status,
                 data,
             };
@@ -39,9 +34,9 @@ const ApiService = {
         } catch (err) {
             console.error(`[ApiService] Error en ${url}:`, err);
             return {
-                ok:     false,
+                ok: false,
                 status: 0,
-                data:   { success: false, message: 'Error de conexión con el servidor.' },
+                data: { success: false, message: 'Error de conexión con el servidor.' },
             };
         }
     },
@@ -54,21 +49,21 @@ const ApiService = {
     post(url, body) {
         return this.request(url, {
             method: 'POST',
-            body:   JSON.stringify(body),
+            body: JSON.stringify(body),
         });
     },
 
     put(url, body) {
         return this.request(url, {
             method: 'PUT',
-            body:   JSON.stringify(body),
+            body: JSON.stringify(body),
         });
     },
 
     patch(url, body) {
         return this.request(url, {
             method: 'PATCH',
-            body:   JSON.stringify(body),
+            body: JSON.stringify(body),
         });
     },
 
@@ -76,7 +71,7 @@ const ApiService = {
         return this.request(url, { method: 'DELETE' });
     },
 
-    // ─── HELPER: construir query string ──────────
+    // ─── HELPER: construir el query string ──────────
     buildQuery(params = {}) {
         const qs = Object.entries(params)
             .filter(([, v]) => v !== null && v !== undefined && v !== '')

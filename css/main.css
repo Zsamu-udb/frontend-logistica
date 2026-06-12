@@ -1,9 +1,4 @@
-﻿/* ===================================================
-   Z-ROUTE - main.css
-   Importa todos los estilos en orden correcto
-   =================================================== */
-
-/* 1. Base */
+﻿/* 1. Base */
 @import url('./base/reset.css');
 @import url('./base/typography.css');
 @import url('./theme.css');

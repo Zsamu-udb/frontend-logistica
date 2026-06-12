@@ -1,7 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — Timeline (Seguimiento de viajes)
-   ═══════════════════════════════════════════════════ */
-
 .timeline {
     position: relative;
     padding-left: 28px;
@@ -90,7 +86,7 @@
     font-size: 10px;
 }
 
-/* ─── CONTENT ────────────────────────────────────── */
+/* ─── EL CONTENT ────────────────────────────────────── */
 .timeline-content {
     background: var(--bg-surface);
     border: 1px solid var(--border);

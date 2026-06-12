@@ -1,8 +1,3 @@
-// ============================================================
-// ui.js  – helpers de interfaz
-// ============================================================
-
-// ── TOAST ──────────────────────────────────────────────────
 const Toast = {
   _container: null,
 
@@ -22,18 +17,20 @@ const Toast = {
     el.innerHTML = `<span class="toast-icon">${icons[type] || icons.info}</span>
                     <span class="toast-msg">${message}</span>`;
     this._getContainer().appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s';
-      setTimeout(() => el.remove(), 300); }, duration);
+    setTimeout(() => {
+      el.style.opacity = '0'; el.style.transition = 'opacity .3s';
+      setTimeout(() => el.remove(), 300);
+    }, duration);
   },
 
   success(msg) { this.show(msg, 'success'); },
-  error(msg)   { this.show(msg, 'error'); },
+  error(msg) { this.show(msg, 'error'); },
   warning(msg) { this.show(msg, 'warning'); },
 };
 
 // ── MODAL ───────────────────────────────────────────────────
 const Modal = {
-  open(id)  { document.getElementById(id)?.classList.remove('hidden'); },
+  open(id) { document.getElementById(id)?.classList.remove('hidden'); },
   close(id) { document.getElementById(id)?.classList.add('hidden'); },
 
   confirm(message) {
@@ -57,7 +54,7 @@ const Modal = {
         </div>`;
       document.body.appendChild(el);
       document.getElementById(`${id}-cancel`).onclick = () => { el.remove(); resolve(false); };
-      document.getElementById(`${id}-ok`).onclick    = () => { el.remove(); resolve(true);  };
+      document.getElementById(`${id}-ok`).onclick = () => { el.remove(); resolve(true); };
     });
   },
 };
@@ -77,15 +74,15 @@ function showEmpty(container, msg = 'Sin registros encontrados.') {
 
 // ── BADGES ──────────────────────────────────────────────────
 const ESTADO_LABELS = {
-  disponible:    'Disponible',
-  en_ruta:       'En Ruta',
-  inactivo:      'Inactivo',
+  disponible: 'Disponible',
+  en_ruta: 'En Ruta',
+  inactivo: 'Inactivo',
   mantenimiento: 'Mantenimiento',
-  programado:    'Programado',
-  en_transito:   'En Tránsito',
-  retrasado:     'Retrasado',
-  finalizado:    'Finalizado',
-  cancelado:     'Cancelado',
+  programado: 'Programado',
+  en_transito: 'En Tránsito',
+  retrasado: 'Retrasado',
+  finalizado: 'Finalizado',
+  cancelado: 'Cancelado',
 };
 
 function badge(estado) {
@@ -104,17 +101,17 @@ function setActiveNav(page) {
 function fmtDate(dateStr) {
   if (!dateStr) return '—';
   const d = new Date(dateStr + 'T12:00:00');
-  return d.toLocaleDateString('es-CO', { day:'2-digit', month:'short', year:'numeric' });
+  return d.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 // ── INIT USER IN SIDEBAR ─────────────────────────────────────
 function initSidebarUser() {
   const user = Auth.getUser();
   if (!user) return;
-  const nameEl   = document.getElementById('sidebar-user-name');
-  const roleEl   = document.getElementById('sidebar-user-role');
+  const nameEl = document.getElementById('sidebar-user-name');
+  const roleEl = document.getElementById('sidebar-user-role');
   const avatarEl = document.getElementById('sidebar-user-avatar');
-  if (nameEl)   nameEl.textContent   = user.nombre;
-  if (roleEl)   roleEl.textContent   = user.rol;
+  if (nameEl) nameEl.textContent = user.nombre;
+  if (roleEl) roleEl.textContent = user.rol;
   if (avatarEl) avatarEl.textContent = user.nombre.charAt(0).toUpperCase();
 }

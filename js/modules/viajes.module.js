@@ -1,12 +1,7 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — viajes.module.js
-   UI y lógica del módulo de seguimiento de viajes
-   ═══════════════════════════════════════════════════ */
-
 const ViajesModule = {
 
-    _progId:       null,
-    _progEstado:   null,
+    _progId: null,
+    _progEstado: null,
 
     async init() {
         AuthGuard.check();
@@ -16,52 +11,52 @@ const ViajesModule = {
     },
 
     _initEvents() {
-        document.getElementById('filter-prog-id')?.addEventListener('input',  () => this.loadTable());
-        document.getElementById('filter-estado')?.addEventListener('change',  () => this.loadTable());
+        document.getElementById('filter-prog-id')?.addEventListener('input', () => this.loadTable());
+        document.getElementById('filter-estado')?.addEventListener('change', () => this.loadTable());
         Modal.initOutsideClick('modal-viaje');
     },
 
     // ─── CARGAR TABLA ─────────────────────────────
     async loadTable() {
-    const tbody = document.getElementById('tabla-body');
-    Loading.show(tbody);
+        const tbody = document.getElementById('tabla-body');
+        Loading.show(tbody);
 
-    const filtros = {
-        estado: document.getElementById('filter-estado')?.value || null,
-    };
+        const filtros = {
+            estado: document.getElementById('filter-estado')?.value || null,
+        };
 
-    const res = await ProgramacionesService.getAll(filtros);
+        const res = await ProgramacionesService.getAll(filtros);
 
-    if (!res?.ok) {
-        Loading.error(tbody, 'Error al cargar viajes.');
-        return;
-    }
+        if (!res?.ok) {
+            Loading.error(tbody, 'Error al cargar viajes.');
+            return;
+        }
 
-    let lista = res.data?.data || [];
+        let lista = res.data?.data || [];
 
-    const progId = document.getElementById('filter-prog-id')?.value;
+        const progId = document.getElementById('filter-prog-id')?.value;
 
-    if (progId) {
-        lista = lista.filter(v => v.id == progId);
-    }
+        if (progId) {
+            lista = lista.filter(v => v.id == progId);
+        }
 
-    document.getElementById('tabla-count').textContent =
-        `${lista.length} registro(s)`;
+        document.getElementById('tabla-count').textContent =
+            `${lista.length} registro(s)`;
 
-    if (!lista.length) {
-        Loading.empty(
-            tbody,
-            'Sin viajes',
-            'No hay programaciones registradas.',
-            '🚚'
-        );
-        return;
-    }
+        if (!lista.length) {
+            Loading.empty(
+                tbody,
+                'Sin viajes',
+                'No hay programaciones registradas.',
+                '🚚'
+            );
+            return;
+        }
 
-    tbody.innerHTML = lista.map(v => `
+        tbody.innerHTML = lista.map(v => `
         <tr>
             <td class="td-mono">
-                #${String(v.id).padStart(4,'0')}
+                #${String(v.id).padStart(4, '0')}
             </td>
 
             <td>
@@ -89,7 +84,7 @@ const ViajesModule = {
             </td>
         </tr>
     `).join('');
-},
+    },
 
     // ─── ABRIR DETALLE DEL VIAJE ──────────────────
     async openDetalle(programacionId) {
@@ -99,9 +94,9 @@ const ViajesModule = {
             `Viaje #${String(programacionId).padStart(4, '0')}`;
 
         // Limpiar secciones
-        document.getElementById('viaje-detalle').innerHTML   = '<div class="loading-state"><div class="spinner"></div></div>';
-        document.getElementById('viaje-acciones').innerHTML  = '';
-        document.getElementById('viaje-timeline').innerHTML  = '<div class="loading-state"><div class="spinner"></div></div>';
+        document.getElementById('viaje-detalle').innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+        document.getElementById('viaje-acciones').innerHTML = '';
+        document.getElementById('viaje-timeline').innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
         document.getElementById('novedad-form').classList.add('hidden');
 
         Modal.open('modal-viaje');
@@ -159,8 +154,8 @@ const ViajesModule = {
 
     // ─── ACCIONES SEGÚN ESTADO ────────────────────
     _renderAcciones(estado) {
-        const container    = document.getElementById('viaje-acciones');
-        const novedadForm  = document.getElementById('novedad-form');
+        const container = document.getElementById('viaje-acciones');
+        const novedadForm = document.getElementById('novedad-form');
 
         if (['finalizado', 'cancelado'].includes(estado)) {
             container.innerHTML = `
@@ -194,7 +189,7 @@ const ViajesModule = {
     // ─── EJECUTAR ACCIÓN ──────────────────────────
     async accion(tipo) {
         const novedadEl = document.getElementById('input-novedad');
-        const novedad   = novedadEl?.value.trim();
+        const novedad = novedadEl?.value.trim();
 
         if (['cancelar', 'retrasar'].includes(tipo) && !novedad) {
             Toast.warning('Debe ingresar una descripción para esta acción.');
@@ -203,10 +198,10 @@ const ViajesModule = {
         }
 
         const labels = {
-            iniciar:   'iniciar este viaje',
+            iniciar: 'iniciar este viaje',
             finalizar: 'finalizar este viaje',
-            cancelar:  'cancelar este viaje',
-            retrasar:  'registrar el retraso',
+            cancelar: 'cancelar este viaje',
+            retrasar: 'registrar el retraso',
         };
 
         Modal.confirm(
@@ -214,10 +209,10 @@ const ViajesModule = {
             async () => {
                 let res;
                 switch (tipo) {
-                    case 'iniciar':   res = await ViajesService.iniciar(this._progId);              break;
-                    case 'finalizar': res = await ViajesService.finalizar(this._progId, novedad);   break;
-                    case 'cancelar':  res = await ViajesService.cancelar(this._progId, novedad);    break;
-                    case 'retrasar':  res = await ViajesService.retrasar(this._progId, novedad);    break;
+                    case 'iniciar': res = await ViajesService.iniciar(this._progId); break;
+                    case 'finalizar': res = await ViajesService.finalizar(this._progId, novedad); break;
+                    case 'cancelar': res = await ViajesService.cancelar(this._progId, novedad); break;
+                    case 'retrasar': res = await ViajesService.retrasar(this._progId, novedad); break;
                 }
 
                 if (res?.ok) {
@@ -235,10 +230,10 @@ const ViajesModule = {
 
     // ─── REGISTRAR NOVEDAD MANUAL ─────────────────
     async registrarNovedad() {
-        const estadoEl  = document.getElementById('select-estado-novedad');
+        const estadoEl = document.getElementById('select-estado-novedad');
         const novedadEl = document.getElementById('input-novedad');
-        const estado    = estadoEl?.value;
-        const novedad   = novedadEl?.value.trim();
+        const estado = estadoEl?.value;
+        const novedad = novedadEl?.value.trim();
 
         if (!novedad) {
             Toast.warning('Ingrese una descripción de la novedad.');
@@ -251,7 +246,7 @@ const ViajesModule = {
             estado,
             novedad,
             fecha: Format.nowDate(),
-            hora:  Format.nowTime(),
+            hora: Format.nowTime(),
         });
 
         if (res?.ok) {
@@ -308,10 +303,10 @@ const ViajesModule = {
     _estadoColor(estado) {
         const map = {
             en_transito: 'var(--cyan)',
-            retrasado:   'var(--warning)',
-            cancelado:   'var(--danger)',
-            finalizado:  'var(--text-muted)',
-            programado:  'var(--electric)',
+            retrasado: 'var(--warning)',
+            cancelado: 'var(--danger)',
+            finalizado: 'var(--text-muted)',
+            programado: 'var(--electric)',
         };
         return map[estado] || 'var(--text-secondary)';
     },

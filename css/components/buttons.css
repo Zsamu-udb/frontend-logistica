@@ -12,7 +12,7 @@
 
 .btn svg { width:15px; height:15px; flex-shrink:0; }
 
-/* ── Primary — cyan gradient ──────────────────────── */
+/* ── Primario — cyan gradient ──────────────────────── */
 .btn-primary {
     background: var(--gradient-main);
     color:#000; font-weight:700;
@@ -23,7 +23,7 @@
     transform: translateY(-1px);
 }
 
-/* ── Secondary ────────────────────────────────────── */
+/* ── El secus ────────────────────────────────────── */
 .btn-secondary {
     background: var(--bg-glass);
     color:var(--text-primary);
@@ -35,7 +35,7 @@
     color:var(--cyan);
 }
 
-/* ── Success ──────────────────────────────────────── */
+/* ── Boton completado ──────────────────────────────────────── */
 .btn-success {
     background: rgba(0,229,160,0.1);
     color:var(--success);
@@ -46,7 +46,7 @@
     box-shadow: 0 0 16px var(--success-glow);
 }
 
-/* ── Danger ───────────────────────────────────────── */
+/* ── Pelifgro ───────────────────────────────────────── */
 .btn-danger {
     background: rgba(255,69,103,0.1);
     color:var(--danger);
@@ -57,7 +57,7 @@
     box-shadow: 0 0 16px var(--danger-glow);
 }
 
-/* ── Warning ──────────────────────────────────────── */
+/* ── Adevrtenciaa ──────────────────────────────────────── */
 .btn-warning {
     background: rgba(255,176,32,0.1);
     color:var(--warning);
@@ -76,7 +76,7 @@
     box-shadow: 0 0 16px var(--cyan-glow);
 }
 
-/* ── Purple ───────────────────────────────────────── */
+/* ── moraito ───────────────────────────────────────── */
 .btn-purple {
     background: rgba(124,58,237,0.12);
     color:var(--purple-bright);
@@ -96,13 +96,13 @@
     color:var(--cyan); background:var(--bg-glass);
 }
 
-/* ── Sizes ────────────────────────────────────────── */
+/* ── Tamaño ────────────────────────────────────────── */
 .btn-sm  { padding:5px 11px; font-size:12px; }
 .btn-lg  { padding:11px 28px; font-size:14px; }
 .btn-full{ width:100%; }
 .btn-icon{ padding:7px; width:32px; height:32px; }
 
-/* ── Loading ──────────────────────────────────────── */
+/* ── El cargando ──────────────────────────────────────── */
 .btn-loading { pointer-events:none; opacity:0.75; }
 .btn-loading::after {
     content:''; width:13px; height:13px;

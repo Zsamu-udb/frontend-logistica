@@ -19,7 +19,7 @@
     mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
 }
 
-/* Orbs de color */
+/* Orbs de colores */
 .login-bg-orb {
     position:absolute; border-radius:50%;
     filter:blur(100px); opacity:0.2;
@@ -49,7 +49,7 @@
     transform:translateY(-50%);
 }
 
-/* ── Box ──────────────────────────────────────────── */
+/* ── La box js ──────────────────────────────────────────── */
 .login-box {
     position:relative; z-index:2;
     background:rgba(13,17,23,0.9);
@@ -109,7 +109,7 @@
     margin-bottom:16px;
 }
 
-/* ── Footer ───────────────────────────────────────── */
+/* ── El Footer ───────────────────────────────────────── */
 .login-footer {
     text-align:center; margin-top:24px;
     font-size:11px; color:var(--text-muted);

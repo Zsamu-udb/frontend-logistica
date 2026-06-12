@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — vehiculos.service.js
-   Comunicación con ms-vehiculos
-   ═══════════════════════════════════════════════════ */
-
 const VehiculosService = {
 
     _base() { return App.config.apis.vehiculos; },

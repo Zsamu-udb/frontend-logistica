@@ -1,31 +1,27 @@
-// ============================================================
-// sidebar.js – genera el sidebar dinámicamente
-// ============================================================
-
 function renderSidebar(activePage) {
   const nav = [
     { section: 'General' },
-    { page: 'dashboard',     icon: '◈', label: 'Dashboard' },
+    { page: 'dashboard', icon: '◈', label: 'Dashboard' },
     { section: 'Gestión' },
-    { page: 'conductores',   icon: '', label: 'Conductores' },
-    { page: 'vehiculos',     icon: '', label: 'Vehículos' },
-    { page: 'rutas',         icon: '', label: 'Rutas' },
+    { page: 'conductores', icon: '', label: 'Conductores' },
+    { page: 'vehiculos', icon: '', label: 'Vehículos' },
+    { page: 'rutas', icon: '', label: 'Rutas' },
     { section: 'Operaciones' },
-    { page: 'programaciones',icon: '📅', label: 'Programaciones' },
-    { page: 'viajes',        icon: '', label: 'Seguimiento' },
+    { page: 'programaciones', icon: '📅', label: 'Programaciones' },
+    { page: 'viajes', icon: '', label: 'Seguimiento' },
   ];
 
   // Calcular ruta relativa al root
   const depth = window.location.pathname.split('/').filter(Boolean).length;
-  const root  = depth > 1 ? '../'.repeat(depth - 1) : '';
+  const root = depth > 1 ? '../'.repeat(depth - 1) : '';
 
   const PAGE_PATHS = {
-    dashboard:      `${root}pages/dashboard.html`,
-    conductores:    `${root}pages/conductores.html`,
-    vehiculos:      `${root}pages/vehiculos.html`,
-    rutas:          `${root}pages/rutas.html`,
+    dashboard: `${root}pages/dashboard.html`,
+    conductores: `${root}pages/conductores.html`,
+    vehiculos: `${root}pages/vehiculos.html`,
+    rutas: `${root}pages/rutas.html`,
     programaciones: `${root}pages/programaciones.html`,
-    viajes:         `${root}pages/viajes.html`,
+    viajes: `${root}pages/viajes.html`,
   };
 
   let navHtml = '';
@@ -69,7 +65,7 @@ function initSidebar(activePage) {
     await Http.post(`${API.AUTH}/logout`, {});
     Auth.clearSession();
     const depth = window.location.pathname.split('/').filter(Boolean).length;
-    const root  = depth > 1 ? '../'.repeat(depth - 1) : '';
+    const root = depth > 1 ? '../'.repeat(depth - 1) : '';
     window.location.href = root + 'index.html';
   });
 }

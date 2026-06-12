@@ -1,185 +1,169 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Z-ROUTE - Acceso</title>
     <link rel="stylesheet" href="css/main.css" />
 </head>
+
 <body>
 
-<button class="theme-toggle login-theme-toggle" type="button" title="Cambiar tema" onclick="App.theme.toggle()">
-    <span data-theme-icon></span>
-</button>
+    <button class="theme-toggle login-theme-toggle" type="button" title="Cambiar tema" onclick="App.theme.toggle()">
+        <span data-theme-icon></span>
+    </button>
 
-<!-- === LOGIN PAGE =================================== -->
-<div class="login-page">
+    <!-- === LOGIN PAGE =================================== -->
+    <div class="login-page">
 
-    <!-- Fondo animado -->
-    <div class="login-bg">
-        <div class="login-bg-grid"></div>
-        <div class="login-bg-orb"></div>
-        <div class="login-bg-orb"></div>
-        <div class="login-bg-orb"></div>
+        <!-- Fondo animado -->
+        <div class="login-bg">
+            <div class="login-bg-grid"></div>
+            <div class="login-bg-orb"></div>
+            <div class="login-bg-orb"></div>
+            <div class="login-bg-orb"></div>
+        </div>
+
+        <!-- Caja de login -->
+        <div class="login-box">
+
+            <!-- Logo -->
+            <div class="login-logo">
+                <div class="login-logo-icon">
+                    <!-- Icono SVG de ruta / camino -->
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 17h4l2-4h6l2 4h4" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <circle cx="7.5" cy="17.5" r="1.5" fill="#fff" />
+                        <circle cx="16.5" cy="17.5" r="1.5" fill="#fff" />
+                        <path d="M5 17V9l4-5h6l4 5v8" stroke="#fff" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h1>Z-ROUTE</h1>
+                <p>Sistema de Control de Rutas y Transporte</p>
+            </div>
+
+            <!-- Error -->
+            <div id="login-error" class="login-error hidden">
+                <span>!</span>
+                <span id="login-error-msg">Error al iniciar sesión.</span>
+            </div>
+
+            <!-- Formulario -->
+            <form id="login-form" class="login-form" autocomplete="off">
+
+                <div class="form-group">
+                    <label class="form-label">Usuario o Correo</label>
+                    <input type="text" id="input-usuario" class="form-control" placeholder="admin / admin@logitrans.com"
+                        required autofocus />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="input-contrasena" class="form-control"
+                        placeholder="Ingresa tu contraseña" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-lg" id="btn-login">
+                    Ingresar al Sistema
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="login-footer">
+                LogiTrans Express &copy; 2026 &mdash; Z-ROUTE v1.0
+            </div>
+
+        </div>
     </div>
 
-    <!-- Caja de login -->
-    <div class="login-box">
+    <!-- === SCRIPTS - orden obligatorio ================== -->
+    <script src="js/core/app.js"></script>
+    <script src="js/core/auth.guard.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/utils/format.utils.js"></script>
+    <script src="js/utils/ui.utils.js"></script>
+    <script src="js/services/api.service.js"></script>
+    <script src="js/services/auth.service.js"></script>
 
-        <!-- Logo -->
-        <div class="login-logo">
-            <div class="login-logo-icon">
-                <!-- Icono SVG de ruta / camino -->
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none"
-                     xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 17h4l2-4h6l2 4h4" stroke="#fff"
-                          stroke-width="2" stroke-linecap="round"
-                          stroke-linejoin="round"/>
-                    <circle cx="7.5" cy="17.5" r="1.5" fill="#fff"/>
-                    <circle cx="16.5" cy="17.5" r="1.5" fill="#fff"/>
-                    <path d="M5 17V9l4-5h6l4 5v8" stroke="#fff"
-                          stroke-width="2" stroke-linecap="round"
-                          stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <h1>Z-ROUTE</h1>
-            <p>Sistema de Control de Rutas y Transporte</p>
-        </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
 
-        <!-- Error -->
-        <div id="login-error" class="login-error hidden">
-            <span>!</span>
-            <span id="login-error-msg">Error al iniciar sesión.</span>
-        </div>
+            // Si ya tiene sesión activa -> dashboard
+            if (AuthGuard.isLogged()) {
+                AuthGuard.redirectToDashboard();
+                return;
+            }
 
-        <!-- Formulario -->
-        <form id="login-form" class="login-form" autocomplete="off">
+            const form = document.getElementById('login-form');
+            const btnLogin = document.getElementById('btn-login');
+            const errorEl = document.getElementById('login-error');
+            const errorMsg = document.getElementById('login-error-msg');
+            const inputUser = document.getElementById('input-usuario');
+            const inputPass = document.getElementById('input-contrasena');
 
-            <div class="form-group">
-                <label class="form-label">Usuario o Correo</label>
-                <input
-                    type="text"
-                    id="input-usuario"
-                    class="form-control"
-                    placeholder="admin / admin@logitrans.com"
-                    required
-                    autofocus
-                />
-            </div>
+            // -- Helpers --------------------------------------
+            function showError(msg) {
+                errorMsg.textContent = msg;
+                errorEl.classList.remove('hidden');
+            }
 
-            <div class="form-group">
-                <label class="form-label">Contraseña</label>
-                <input
-                    type="password"
-                    id="input-contrasena"
-                    class="form-control"
-                    placeholder="Ingresa tu contraseña"
-                    required
-                />
-            </div>
+            function hideError() {
+                errorEl.classList.add('hidden');
+            }
 
-            <button
-                type="submit"
-                class="btn btn-primary btn-full btn-lg"
-                id="btn-login">
-                Ingresar al Sistema
-            </button>
+            function setLoading(loading) {
+                btnLogin.disabled = loading;
+                btnLogin.textContent = loading ? 'Verificando...' : 'Ingresar al Sistema';
+            }
 
-        </form>
+            // -- Submit ----------------------------------------
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideError();
 
-        <!-- Footer -->
-        <div class="login-footer">
-            LogiTrans Express &copy; 2026 &mdash; Z-ROUTE v1.0
-        </div>
+                const identificador = inputUser.value.trim();
+                const contrasena = inputPass.value;
 
-    </div>
-</div>
+                if (!identificador || !contrasena) {
+                    showError('Complete todos los campos.');
+                    return;
+                }
 
-<!-- === SCRIPTS - orden obligatorio ================== -->
-<script src="js/core/app.js"></script>
-<script src="js/core/auth.guard.js"></script>
-<script src="js/core/router.js"></script>
-<script src="js/utils/format.utils.js"></script>
-<script src="js/utils/ui.utils.js"></script>
-<script src="js/services/api.service.js"></script>
-<script src="js/services/auth.service.js"></script>
+                setLoading(true);
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
+                const res = await AuthService.login(identificador, contrasena);
 
-    // Si ya tiene sesión activa -> dashboard
-    if (AuthGuard.isLogged()) {
-        AuthGuard.redirectToDashboard();
-        return;
-    }
+                if (res?.ok && res.data?.success) {
+                    AuthGuard.setSession(res.data.data.token, res.data.data.usuario);
+                    btnLogin.textContent = 'Acceso concedido';
+                    setTimeout(() => AuthGuard.redirectToDashboard(), 400);
+                } else {
+                    showError(res?.data?.message || 'Credenciales incorrectas.');
+                    setLoading(false);
+                    inputPass.value = '';
+                    inputPass.focus();
+                }
+            });
 
-    const form        = document.getElementById('login-form');
-    const btnLogin    = document.getElementById('btn-login');
-    const errorEl     = document.getElementById('login-error');
-    const errorMsg    = document.getElementById('login-error-msg');
-    const inputUser   = document.getElementById('input-usuario');
-    const inputPass   = document.getElementById('input-contrasena');
+            // -- Enter en usuario pasa al password ------------
+            inputUser.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    inputPass.focus();
+                }
+            });
 
-    // -- Helpers --------------------------------------
-    function showError(msg) {
-        errorMsg.textContent = msg;
-        errorEl.classList.remove('hidden');
-    }
+            // -- Ocultar error al escribir ---------------------
+            inputUser.addEventListener('input', hideError);
+            inputPass.addEventListener('input', hideError);
 
-    function hideError() {
-        errorEl.classList.add('hidden');
-    }
-
-    function setLoading(loading) {
-        btnLogin.disabled    = loading;
-        btnLogin.textContent = loading ? 'Verificando...' : 'Ingresar al Sistema';
-    }
-
-    // -- Submit ----------------------------------------
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        hideError();
-
-        const identificador = inputUser.value.trim();
-        const contrasena    = inputPass.value;
-
-        if (!identificador || !contrasena) {
-            showError('Complete todos los campos.');
-            return;
-        }
-
-        setLoading(true);
-
-        const res = await AuthService.login(identificador, contrasena);
-
-        if (res?.ok && res.data?.success) {
-            AuthGuard.setSession(res.data.data.token, res.data.data.usuario);
-            btnLogin.textContent = 'Acceso concedido';
-            setTimeout(() => AuthGuard.redirectToDashboard(), 400);
-        } else {
-            showError(res?.data?.message || 'Credenciales incorrectas.');
-            setLoading(false);
-            inputPass.value = '';
-            inputPass.focus();
-        }
-    });
-
-    // -- Enter en usuario pasa al password ------------
-    inputUser.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            inputPass.focus();
-        }
-    });
-
-    // -- Ocultar error al escribir ---------------------
-    inputUser.addEventListener('input', hideError);
-    inputPass.addEventListener('input', hideError);
-
-});
-</script>
+        });
+    </script>
 
 </body>
+
 </html>
-
-

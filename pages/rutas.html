@@ -1,172 +1,164 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Z-ROUTE — Rutas</title>
     <link rel="stylesheet" href="../css/main.css" />
 </head>
+
 <body>
 
-<!-- ═══ APP LAYOUT ═══════════════════════════════════ -->
-<div class="app-wrapper">
+    <!-- ═══ APP LAYOUT ═══════════════════════════════════ -->
+    <div class="app-wrapper">
 
-    <!-- Sidebar -->
-    <div id="sidebar-container"></div>
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
 
-    <!-- Contenido principal -->
-    <div class="main-content">
+        <!-- Contenido principal -->
+        <div class="main-content">
 
-        <!-- Topbar -->
-        <div class="topbar">
-            <div class="topbar-left">
-                <span class="topbar-title">Rutas</span>
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <span class="topbar-title">Rutas</span>
+                </div>
+                <div class="topbar-right">
+                    <button class="btn btn-primary" id="btn-nuevo">
+                        + Nueva Ruta
+                    </button>
+                </div>
             </div>
-            <div class="topbar-right">
-                <button class="btn btn-primary" id="btn-nuevo">
-                    + Nueva Ruta
+
+            <!-- Contenido -->
+            <div class="page-content">
+
+                <!-- Filtros -->
+                <div class="filters-bar">
+                    <div class="form-group">
+                        <label class="form-label">Ciudad</label>
+                        <input type="text" id="filter-ciudad" class="form-control" placeholder="Buscar por ciudad..." />
+                    </div>
+                </div>
+
+                <!-- Tabla -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <span class="card-title">Rutas Configuradas</span>
+                            <span class="card-count" id="tabla-count">
+                                0 registro(s)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Origen</th>
+                                    <th>Destino</th>
+                                    <th>Distancia</th>
+                                    <th>Tiempo Estimado</th>
+                                    <th>Observaciones</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-body">
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="loading-state">
+                                            <div class="spinner"></div>
+                                            <span>Cargando...</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ MODAL CREAR / EDITAR ═════════════════════════ -->
+    <div class="modal-overlay" id="modal-ruta">
+        <div class="modal">
+
+            <div class="modal-header">
+                <div class="modal-title" id="modal-ruta-title">
+                    Nueva Ruta
+                </div>
+                <button class="modal-close" onclick="Modal.close('modal-ruta')">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="form-ruta" autocomplete="off">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label">Ciudad Origen *</label>
+                            <input type="text" class="form-control" data-field="ciudad_origen"
+                                placeholder="Ej: Bogotá" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ciudad Destino *</label>
+                            <input type="text" class="form-control" data-field="ciudad_destino"
+                                placeholder="Ej: Medellín" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Distancia (km) *</label>
+                            <input type="number" class="form-control" data-field="distancia" placeholder="Ej: 420"
+                                min="1" step="0.1" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tiempo Estimado *</label>
+                            <input type="text" class="form-control" data-field="tiempo_estimado"
+                                placeholder="Ej: 8 horas" />
+                        </div>
+
+                        <div class="form-group col-full">
+                            <label class="form-label">Observaciones</label>
+                            <textarea class="form-control" data-field="observaciones"
+                                placeholder="Notas sobre la ruta, condiciones viales...">
+                        </textarea>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="Modal.close('modal-ruta')">
+                    Cancelar
+                </button>
+                <button class="btn btn-primary" id="btn-guardar" onclick="RutasModule.guardar()">
+                    Crear Ruta
                 </button>
             </div>
-        </div>
-
-        <!-- Contenido -->
-        <div class="page-content">
-
-            <!-- Filtros -->
-            <div class="filters-bar">
-                <div class="form-group">
-                    <label class="form-label">Ciudad</label>
-                    <input type="text" id="filter-ciudad"
-                        class="form-control"
-                        placeholder="Buscar por ciudad..." />
-                </div>
-            </div>
-
-            <!-- Tabla -->
-            <div class="card">
-                <div class="card-header">
-                    <div class="card-header-left">
-                        <span class="card-title">Rutas Configuradas</span>
-                        <span class="card-count" id="tabla-count">
-                            0 registro(s)
-                        </span>
-                    </div>
-                </div>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Origen</th>
-                                <th>Destino</th>
-                                <th>Distancia</th>
-                                <th>Tiempo Estimado</th>
-                                <th>Observaciones</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabla-body">
-                            <tr>
-                                <td colspan="6">
-                                    <div class="loading-state">
-                                        <div class="spinner"></div>
-                                        <span>Cargando...</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
 
         </div>
     </div>
-</div>
 
-<!-- ═══ MODAL CREAR / EDITAR ═════════════════════════ -->
-<div class="modal-overlay" id="modal-ruta">
-    <div class="modal">
+    <!-- Toast -->
+    <div id="toast-container" class="toast-container"></div>
 
-        <div class="modal-header">
-            <div class="modal-title" id="modal-ruta-title">
-                Nueva Ruta
-            </div>
-            <button class="modal-close"
-                onclick="Modal.close('modal-ruta')">✕</button>
-        </div>
-
-        <div class="modal-body">
-            <form id="form-ruta" autocomplete="off">
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label class="form-label">Ciudad Origen *</label>
-                        <input type="text" class="form-control"
-                            data-field="ciudad_origen"
-                            placeholder="Ej: Bogotá" />
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Ciudad Destino *</label>
-                        <input type="text" class="form-control"
-                            data-field="ciudad_destino"
-                            placeholder="Ej: Medellín" />
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Distancia (km) *</label>
-                        <input type="number" class="form-control"
-                            data-field="distancia"
-                            placeholder="Ej: 420"
-                            min="1" step="0.1" />
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Tiempo Estimado *</label>
-                        <input type="text" class="form-control"
-                            data-field="tiempo_estimado"
-                            placeholder="Ej: 8 horas" />
-                    </div>
-
-                    <div class="form-group col-full">
-                        <label class="form-label">Observaciones</label>
-                        <textarea class="form-control"
-                            data-field="observaciones"
-                            placeholder="Notas sobre la ruta, condiciones viales...">
-                        </textarea>
-                    </div>
-
-                </div>
-            </form>
-        </div>
-
-        <div class="modal-footer">
-            <button class="btn btn-secondary"
-                onclick="Modal.close('modal-ruta')">
-                Cancelar
-            </button>
-            <button class="btn btn-primary" id="btn-guardar"
-                onclick="RutasModule.guardar()">
-                Crear Ruta
-            </button>
-        </div>
-
-    </div>
-</div>
-
-<!-- Toast -->
-<div id="toast-container" class="toast-container"></div>
-
-<!-- ═══ SCRIPTS ══════════════════════════════════════ -->
-<script src="../js/core/app.js"></script>
-<script src="../js/core/auth.guard.js"></script>
-<script src="../js/core/router.js"></script>
-<script src="../js/utils/format.utils.js"></script>
-<script src="../js/utils/ui.utils.js"></script>
-<script src="../js/utils/sidebar.utils.js"></script>
-<script src="../js/services/api.service.js"></script>
-<script src="../js/services/auth.service.js"></script>
-<script src="../js/services/rutas.service.js"></script>
-<script src="../js/modules/rutas.module.js"></script>
+    <!-- ═══ SCRIPTS ══════════════════════════════════════ -->
+    <script src="../js/core/app.js"></script>
+    <script src="../js/core/auth.guard.js"></script>
+    <script src="../js/core/router.js"></script>
+    <script src="../js/utils/format.utils.js"></script>
+    <script src="../js/utils/ui.utils.js"></script>
+    <script src="../js/utils/sidebar.utils.js"></script>
+    <script src="../js/services/api.service.js"></script>
+    <script src="../js/services/auth.service.js"></script>
+    <script src="../js/services/rutas.service.js"></script>
+    <script src="../js/modules/rutas.module.js"></script>
 
 </body>
+
 </html>

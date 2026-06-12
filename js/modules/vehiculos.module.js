@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — vehiculos.module.js
-   UI y lógica del módulo de vehículos
-   ═══════════════════════════════════════════════════ */
-
 const VehiculosModule = {
 
     _editId: null,
@@ -15,10 +10,10 @@ const VehiculosModule = {
     },
 
     _initEvents() {
-        document.getElementById('filter-placa')?.addEventListener('input',   () => this.loadTable());
-        document.getElementById('filter-tipo')?.addEventListener('input',    () => this.loadTable());
+        document.getElementById('filter-placa')?.addEventListener('input', () => this.loadTable());
+        document.getElementById('filter-tipo')?.addEventListener('input', () => this.loadTable());
         document.getElementById('filter-estado')?.addEventListener('change', () => this.loadTable());
-        document.getElementById('btn-nuevo')?.addEventListener('click',      () => this.openModal());
+        document.getElementById('btn-nuevo')?.addEventListener('click', () => this.openModal());
         Modal.initOutsideClick('modal-vehiculo');
         Modal.initOutsideClick('modal-estado');
     },
@@ -28,12 +23,12 @@ const VehiculosModule = {
         Loading.show(tbody);
 
         const filtros = {
-            placa:  document.getElementById('filter-placa')?.value.trim()  || null,
-            tipo:   document.getElementById('filter-tipo')?.value.trim()   || null,
-            estado: document.getElementById('filter-estado')?.value         || null,
+            placa: document.getElementById('filter-placa')?.value.trim() || null,
+            tipo: document.getElementById('filter-tipo')?.value.trim() || null,
+            estado: document.getElementById('filter-estado')?.value || null,
         };
 
-        const res  = await VehiculosService.getAll(filtros);
+        const res = await VehiculosService.getAll(filtros);
 
         if (!res?.ok) {
             Loading.error(tbody, res?.data?.message || 'Error al cargar vehículos.');
@@ -69,12 +64,12 @@ const VehiculosModule = {
     async openModal(id = null) {
         this._editId = id;
 
-        const title       = document.getElementById('modal-vehiculo-title');
-        const btnSave     = document.getElementById('btn-guardar');
+        const title = document.getElementById('modal-vehiculo-title');
+        const btnSave = document.getElementById('btn-guardar');
         const campoEstado = document.getElementById('campo-estado');
 
         if (id) {
-            title.textContent   = 'Editar Vehículo';
+            title.textContent = 'Editar Vehículo';
             btnSave.textContent = 'Guardar Cambios';
             campoEstado.classList.remove('hidden');
 
@@ -82,7 +77,7 @@ const VehiculosModule = {
             if (!res?.ok) { Toast.error('No se pudo cargar el vehículo.'); return; }
             FormHelper.fill('form-vehiculo', res.data.data);
         } else {
-            title.textContent   = 'Nuevo Vehículo';
+            title.textContent = 'Nuevo Vehículo';
             btnSave.textContent = 'Crear Vehículo';
             campoEstado.classList.add('hidden');
             FormHelper.reset('form-vehiculo');
@@ -119,7 +114,7 @@ const VehiculosModule = {
 
     async cambiarEstado(id) {
         const estado = document.getElementById('estado-select').value;
-        const res    = await VehiculosService.cambiarEstado(id, estado);
+        const res = await VehiculosService.cambiarEstado(id, estado);
 
         if (res?.ok) {
             Toast.success('Estado actualizado correctamente.');

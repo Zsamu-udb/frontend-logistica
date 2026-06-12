@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — rutas.module.js
-   UI y lógica del módulo de rutas
-   ═══════════════════════════════════════════════════ */
-
 const RutasModule = {
 
     _editId: null,
@@ -16,7 +11,7 @@ const RutasModule = {
 
     _initEvents() {
         document.getElementById('filter-ciudad')?.addEventListener('input', () => this.loadTable());
-        document.getElementById('btn-nuevo')?.addEventListener('click',     () => this.openModal());
+        document.getElementById('btn-nuevo')?.addEventListener('click', () => this.openModal());
         Modal.initOutsideClick('modal-ruta');
     },
 
@@ -28,7 +23,7 @@ const RutasModule = {
             ciudad: document.getElementById('filter-ciudad')?.value.trim() || null,
         };
 
-        const res  = await RutasService.getAll(filtros);
+        const res = await RutasService.getAll(filtros);
 
         if (!res?.ok) {
             Loading.error(tbody, res?.data?.message || 'Error al cargar rutas.');
@@ -62,18 +57,18 @@ const RutasModule = {
     async openModal(id = null) {
         this._editId = id;
 
-        const title   = document.getElementById('modal-ruta-title');
+        const title = document.getElementById('modal-ruta-title');
         const btnSave = document.getElementById('btn-guardar');
 
         if (id) {
-            title.textContent   = 'Editar Ruta';
+            title.textContent = 'Editar Ruta';
             btnSave.textContent = 'Guardar Cambios';
 
             const res = await RutasService.getById(id);
             if (!res?.ok) { Toast.error('No se pudo cargar la ruta.'); return; }
             FormHelper.fill('form-ruta', res.data.data);
         } else {
-            title.textContent   = 'Nueva Ruta';
+            title.textContent = 'Nueva Ruta';
             btnSave.textContent = 'Crear Ruta';
             FormHelper.reset('form-ruta');
         }

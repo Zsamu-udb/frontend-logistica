@@ -23,7 +23,7 @@
     background: var(--gradient-main);
 }
 
-/* Brillo de esquina */
+/* Brillo de la esquina */
 .stat-card::after {
     content:'';
     position:absolute; bottom:-40px; right:-40px;

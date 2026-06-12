@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — viajes.service.js
-   Comunicación con ms-viajes
-   ═══════════════════════════════════════════════════ */
-
 const ViajesService = {
 
     _base() { return App.config.apis.viajes; },

@@ -1,251 +1,252 @@
 ﻿<!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Z-ROUTE - Dashboard</title>
     <link rel="stylesheet" href="../css/main.css" />
 </head>
+
 <body>
 
-<!-- Section -->
-<div class="app-wrapper">
+    <!-- Section -->
+    <div class="app-wrapper">
 
-    <!-- Sidebar -->
-    <div id="sidebar-container"></div>
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
 
-    <!-- Contenido principal -->
-    <div class="main-content">
+        <!-- Contenido principal -->
+        <div class="main-content">
 
-        <!-- Topbar -->
-        <div class="topbar">
-            <div class="topbar-left">
-                <span class="topbar-title">Dashboard</span>
-            </div>
-            <div class="topbar-right">
-                <div class="status-dot">Sistema operativo</div>
-                <span id="topbar-date"
-                    style="font-size:12px;color:var(--text-muted)"></span>
-            </div>
-        </div>
-
-        <!-- Contenido -->
-        <div class="page-content">
-
-            <!-- Welcome banner -->
-            <div class="welcome-banner">
-                <div class="welcome-text">
-                    <h2 id="welcome-msg">Bienvenido</h2>
-                    <p>Panel de control operativo &mdash; LogiTrans Express</p>
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <span class="topbar-title">Dashboard</span>
                 </div>
-                <div style="text-align:right">
-                    <div class="welcome-time" id="live-clock">00:00:00</div>
-                    <div class="welcome-date" id="live-date"></div>
+                <div class="topbar-right">
+                    <div class="status-dot">Sistema operativo</div>
+                    <span id="topbar-date" style="font-size:12px;color:var(--text-muted)"></span>
                 </div>
             </div>
 
-            <!-- Stats -->
-            <div class="stats-grid">
+            <!-- Contenido -->
+            <div class="page-content">
 
-                <div class="stat-card electric">
-                    <div class="stat-header">
-                        <span class="stat-label">Conductores</span>
-                        <span class="stat-icon">CO</span>
+                <!-- Welcome banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2 id="welcome-msg">Bienvenido</h2>
+                        <p>Panel de control operativo &mdash; LogiTrans Express</p>
                     </div>
-                    <div class="stat-value" id="stat-conductores">-</div>
-                    <div class="stat-footer">
-                        <span id="stat-conductores-disp" class="text-success fw-600">- disponibles</span>
+                    <div style="text-align:right">
+                        <div class="welcome-time" id="live-clock">00:00:00</div>
+                        <div class="welcome-date" id="live-date"></div>
                     </div>
                 </div>
 
-                <div class="stat-card success">
-                    <div class="stat-header">
-                        <span class="stat-label">Vehículos</span>
-                        <span class="stat-icon">VH</span>
-                    </div>
-                    <div class="stat-value" id="stat-vehiculos">-</div>
-                    <div class="stat-footer">
-                        <span id="stat-vehiculos-disp" class="text-success fw-600">- disponibles</span>
-                    </div>
-                </div>
+                <!-- Stats -->
+                <div class="stats-grid">
 
-                <div class="stat-card purple">
-                    <div class="stat-header">
-                        <span class="stat-label">Rutas</span>
-                        <span class="stat-icon">RT</span>
-                    </div>
-                    <div class="stat-value" id="stat-rutas">-</div>
-                    <div class="stat-footer">
-                        <span class="text-muted">configuradas</span>
-                    </div>
-                </div>
-
-                <div class="stat-card warning">
-                    <div class="stat-header">
-                        <span class="stat-label">Viajes Activos</span>
-                        <span class="stat-icon">VG</span>
-                    </div>
-                    <div class="stat-value" id="stat-activos">-</div>
-                    <div class="stat-footer">
-                        <span id="stat-retrasados" class="text-warning fw-600">- retrasados</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Grid inferior -->
-            <div class="dashboard-grid">
-
-                <!-- Conductores disponibles -->
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <span class="card-title">Conductores Disponibles</span>
+                    <div class="stat-card electric">
+                        <div class="stat-header">
+                            <span class="stat-label">Conductores</span>
+                            <span class="stat-icon">CO</span>
                         </div>
-                        <a href="conductores.html" class="btn btn-ghost btn-sm">
-                            Ver todos ->
-                        </a>
-                    </div>
-                    <div id="dash-conductores">
-                        <div class="loading-state">
-                            <div class="spinner"></div>
-                            <span>Cargando...</span>
+                        <div class="stat-value" id="stat-conductores">-</div>
+                        <div class="stat-footer">
+                            <span id="stat-conductores-disp" class="text-success fw-600">- disponibles</span>
                         </div>
                     </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-header">
+                            <span class="stat-label">Vehículos</span>
+                            <span class="stat-icon">VH</span>
+                        </div>
+                        <div class="stat-value" id="stat-vehiculos">-</div>
+                        <div class="stat-footer">
+                            <span id="stat-vehiculos-disp" class="text-success fw-600">- disponibles</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card purple">
+                        <div class="stat-header">
+                            <span class="stat-label">Rutas</span>
+                            <span class="stat-icon">RT</span>
+                        </div>
+                        <div class="stat-value" id="stat-rutas">-</div>
+                        <div class="stat-footer">
+                            <span class="text-muted">configuradas</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card warning">
+                        <div class="stat-header">
+                            <span class="stat-label">Viajes Activos</span>
+                            <span class="stat-icon">VG</span>
+                        </div>
+                        <div class="stat-value" id="stat-activos">-</div>
+                        <div class="stat-footer">
+                            <span id="stat-retrasados" class="text-warning fw-600">- retrasados</span>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Vehículos disponibles -->
-                <div class="card">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <span class="card-title">Vehículos Disponibles</span>
-                        </div>
-                        <a href="vehiculos.html" class="btn btn-ghost btn-sm">
-                            Ver todos ->
-                        </a>
-                    </div>
-                    <div id="dash-vehiculos">
-                        <div class="loading-state">
-                            <div class="spinner"></div>
-                            <span>Cargando...</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- Grid inferior -->
+                <div class="dashboard-grid">
 
-                <!-- Viajes en curso -->
-                <div class="card col-full">
-                    <div class="card-header">
-                        <div class="card-header-left">
-                            <span class="card-title">Viajes en Curso</span>
-                            <span class="card-count" id="viajes-count">0</span>
+                    <!-- Conductores disponibles -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <span class="card-title">Conductores Disponibles</span>
+                            </div>
+                            <a href="conductores.html" class="btn btn-ghost btn-sm">
+                                Ver todos ->
+                            </a>
                         </div>
-                        <a href="programaciones.html" class="btn btn-ghost btn-sm">
-                            Ver todos ->
-                        </a>
-                    </div>
-                    <div id="dash-viajes">
-                        <div class="loading-state">
-                            <div class="spinner"></div>
-                            <span>Cargando...</span>
+                        <div id="dash-conductores">
+                            <div class="loading-state">
+                                <div class="spinner"></div>
+                                <span>Cargando...</span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                    <!-- Vehículos disponibles -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <span class="card-title">Vehículos Disponibles</span>
+                            </div>
+                            <a href="vehiculos.html" class="btn btn-ghost btn-sm">
+                                Ver todos ->
+                            </a>
+                        </div>
+                        <div id="dash-vehiculos">
+                            <div class="loading-state">
+                                <div class="spinner"></div>
+                                <span>Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Viajes en curso -->
+                    <div class="card col-full">
+                        <div class="card-header">
+                            <div class="card-header-left">
+                                <span class="card-title">Viajes en Curso</span>
+                                <span class="card-count" id="viajes-count">0</span>
+                            </div>
+                            <a href="programaciones.html" class="btn btn-ghost btn-sm">
+                                Ver todos ->
+                            </a>
+                        </div>
+                        <div id="dash-viajes">
+                            <div class="loading-state">
+                                <div class="spinner"></div>
+                                <span>Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Toast -->
-<div id="toast-container" class="toast-container"></div>
+    <!-- Toast -->
+    <div id="toast-container" class="toast-container"></div>
 
-<!-- Section -->
-<script src="../js/core/app.js"></script>
-<script src="../js/core/auth.guard.js"></script>
-<script src="../js/core/router.js"></script>
-<script src="../js/utils/format.utils.js"></script>
-<script src="../js/utils/ui.utils.js"></script>
-<script src="../js/utils/sidebar.utils.js"></script>
-<script src="../js/services/api.service.js"></script>
-<script src="../js/services/auth.service.js"></script>
-<script src="../js/services/conductores.service.js"></script>
-<script src="../js/services/vehiculos.service.js"></script>
-<script src="../js/services/rutas.service.js"></script>
-<script src="../js/services/programaciones.service.js"></script>
+    <!-- Section -->
+    <script src="../js/core/app.js"></script>
+    <script src="../js/core/auth.guard.js"></script>
+    <script src="../js/core/router.js"></script>
+    <script src="../js/utils/format.utils.js"></script>
+    <script src="../js/utils/ui.utils.js"></script>
+    <script src="../js/utils/sidebar.utils.js"></script>
+    <script src="../js/services/api.service.js"></script>
+    <script src="../js/services/auth.service.js"></script>
+    <script src="../js/services/conductores.service.js"></script>
+    <script src="../js/services/vehiculos.service.js"></script>
+    <script src="../js/services/rutas.service.js"></script>
+    <script src="../js/services/programaciones.service.js"></script>
 
-<script>
-document.addEventListener('DOMContentLoaded', async () => {
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
 
-    AuthGuard.check();
-    Sidebar.render('dashboard');
+            AuthGuard.check();
+            Sidebar.render('dashboard');
 
-    // Reloj en vivo
-    Format.liveClock('live-clock');
+            // Reloj en vivo
+            Format.liveClock('live-clock');
 
-    // Fecha
-    const ahora = new Date();
-    document.getElementById('live-date').textContent =
-        ahora.toLocaleDateString('es-CO', { weekday:'long', day:'numeric', month:'long' });
-    document.getElementById('topbar-date').textContent =
-        ahora.toLocaleDateString('es-CO', { day:'2-digit', month:'short', year:'numeric' });
+            // Fecha
+            const ahora = new Date();
+            document.getElementById('live-date').textContent =
+                ahora.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('topbar-date').textContent =
+                ahora.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
 
-    // Saludo
-    const hora   = ahora.getHours();
-    const saludo = hora < 12 ? 'Buenos días' : hora < 18 ? 'Buenas tardes' : 'Buenas noches';
-    const user   = AuthGuard.getUser();
-    document.getElementById('welcome-msg').textContent =
-        `${saludo}, ${user?.nombre?.split(' ')[0] || 'Usuario'}`;
+            // Saludo
+            const hora = ahora.getHours();
+            const saludo = hora < 12 ? 'Buenos días' : hora < 18 ? 'Buenas tardes' : 'Buenas noches';
+            const user = AuthGuard.getUser();
+            document.getElementById('welcome-msg').textContent =
+                `${saludo}, ${user?.nombre?.split(' ')[0] || 'Usuario'}`;
 
-    // Cargar todo en paralelo
-    await Promise.all([
-        loadStats(),
-        loadConductores(),
-        loadVehiculos(),
-        loadViajes(),
-    ]);
-});
+            // Cargar todo en paralelo
+            await Promise.all([
+                loadStats(),
+                loadConductores(),
+                loadVehiculos(),
+                loadViajes(),
+            ]);
+        });
 
-// Section
-async function loadStats() {
-    const [rCond, rVeh, rRutas, rProg] = await Promise.all([
-        ConductoresService.getAll(),
-        VehiculosService.getAll(),
-        RutasService.getAll(),
-        ProgramacionesService.getAll(),
-    ]);
+        // Section
+        async function loadStats() {
+            const [rCond, rVeh, rRutas, rProg] = await Promise.all([
+                ConductoresService.getAll(),
+                VehiculosService.getAll(),
+                RutasService.getAll(),
+                ProgramacionesService.getAll(),
+            ]);
 
-    const conductores = rCond?.data?.data  || [];
-    const vehiculos   = rVeh?.data?.data   || [];
-    const rutas       = rRutas?.data?.data || [];
-    const progs       = rProg?.data?.data  || [];
+            const conductores = rCond?.data?.data || [];
+            const vehiculos = rVeh?.data?.data || [];
+            const rutas = rRutas?.data?.data || [];
+            const progs = rProg?.data?.data || [];
 
-    document.getElementById('stat-conductores').textContent = conductores.length;
-    document.getElementById('stat-vehiculos').textContent   = vehiculos.length;
-    document.getElementById('stat-rutas').textContent       = rutas.length;
+            document.getElementById('stat-conductores').textContent = conductores.length;
+            document.getElementById('stat-vehiculos').textContent = vehiculos.length;
+            document.getElementById('stat-rutas').textContent = rutas.length;
 
-    const condDisp   = conductores.filter(c => c.estado === 'disponible').length;
-    const vehDisp    = vehiculos.filter(v => v.estado === 'disponible').length;
-    const activos    = progs.filter(p => ['en_transito','retrasado'].includes(p.estado)).length;
-    const retrasados = progs.filter(p => p.estado === 'retrasado').length;
+            const condDisp = conductores.filter(c => c.estado === 'disponible').length;
+            const vehDisp = vehiculos.filter(v => v.estado === 'disponible').length;
+            const activos = progs.filter(p => ['en_transito', 'retrasado'].includes(p.estado)).length;
+            const retrasados = progs.filter(p => p.estado === 'retrasado').length;
 
-    document.getElementById('stat-conductores-disp').textContent = `${condDisp} disponibles`;
-    document.getElementById('stat-vehiculos-disp').textContent   = `${vehDisp} disponibles`;
-    document.getElementById('stat-activos').textContent          = activos;
-    document.getElementById('stat-retrasados').textContent       = `${retrasados} retrasados`;
-}
+            document.getElementById('stat-conductores-disp').textContent = `${condDisp} disponibles`;
+            document.getElementById('stat-vehiculos-disp').textContent = `${vehDisp} disponibles`;
+            document.getElementById('stat-activos').textContent = activos;
+            document.getElementById('stat-retrasados').textContent = `${retrasados} retrasados`;
+        }
 
-// Section
-async function loadConductores() {
-    const el   = document.getElementById('dash-conductores');
-    const res  = await ConductoresService.getAll({ estado: 'disponible' });
-    const lista = res?.data?.data || [];
+        // Section
+        async function loadConductores() {
+            const el = document.getElementById('dash-conductores');
+            const res = await ConductoresService.getAll({ estado: 'disponible' });
+            const lista = res?.data?.data || [];
 
-    if (lista.length === 0) {
-        Loading.empty(el, 'Sin conductores disponibles');
-        return;
-    }
+            if (lista.length === 0) {
+                Loading.empty(el, 'Sin conductores disponibles');
+                return;
+            }
 
-    el.innerHTML = `
+            el.innerHTML = `
         <table>
             <thead>
                 <tr>
@@ -255,7 +256,7 @@ async function loadConductores() {
                 </tr>
             </thead>
             <tbody>
-                ${lista.slice(0,6).map(c => `
+                ${lista.slice(0, 6).map(c => `
                     <tr>
                         <td class="td-bold">
                             ${Format.fullName(c.nombres, c.apellidos)}
@@ -265,20 +266,20 @@ async function loadConductores() {
                     </tr>`).join('')}
             </tbody>
         </table>`;
-}
+        }
 
-// Section
-async function loadVehiculos() {
-    const el    = document.getElementById('dash-vehiculos');
-    const res   = await VehiculosService.getAll({ estado: 'disponible' });
-    const lista = res?.data?.data || [];
+        // Section
+        async function loadVehiculos() {
+            const el = document.getElementById('dash-vehiculos');
+            const res = await VehiculosService.getAll({ estado: 'disponible' });
+            const lista = res?.data?.data || [];
 
-    if (lista.length === 0) {
-        Loading.empty(el, 'Sin vehículos disponibles');
-        return;
-    }
+            if (lista.length === 0) {
+                Loading.empty(el, 'Sin vehículos disponibles');
+                return;
+            }
 
-    el.innerHTML = `
+            el.innerHTML = `
         <table>
             <thead>
                 <tr>
@@ -288,7 +289,7 @@ async function loadVehiculos() {
                 </tr>
             </thead>
             <tbody>
-                ${lista.slice(0,6).map(v => `
+                ${lista.slice(0, 6).map(v => `
                     <tr>
                         <td class="td-mono"
                             style="font-weight:700;color:var(--text-bright)">
@@ -299,25 +300,25 @@ async function loadVehiculos() {
                     </tr>`).join('')}
             </tbody>
         </table>`;
-}
+        }
 
-// Section
-async function loadViajes() {
-    const el    = document.getElementById('dash-viajes');
-    const res   = await ProgramacionesService.getAll();
-    const lista = (res?.data?.data || [])
-        .filter(p => ['programado','en_transito','retrasado'].includes(p.estado))
-        .slice(0, 8);
+        // Section
+        async function loadViajes() {
+            const el = document.getElementById('dash-viajes');
+            const res = await ProgramacionesService.getAll();
+            const lista = (res?.data?.data || [])
+                .filter(p => ['programado', 'en_transito', 'retrasado'].includes(p.estado))
+                .slice(0, 8);
 
-    document.getElementById('viajes-count').textContent = lista.length;
+            document.getElementById('viajes-count').textContent = lista.length;
 
-    if (lista.length === 0) {
-        Loading.empty(el, 'Sin viajes activos',
-            'No hay viajes en curso en este momento.');
-        return;
-    }
+            if (lista.length === 0) {
+                Loading.empty(el, 'Sin viajes activos',
+                    'No hay viajes en curso en este momento.');
+                return;
+            }
 
-    el.innerHTML = `
+            el.innerHTML = `
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -335,22 +336,22 @@ async function loadViajes() {
                     ${lista.map(p => `
                         <tr>
                             <td class="td-mono">
-                                #${String(p.id).padStart(4,'0')}
+                                #${String(p.id).padStart(4, '0')}
                             </td>
                             <td class="td-bold">
                                 ${p.conductor
-                                    ? Format.fullName(p.conductor.nombres, p.conductor.apellidos)
-                                    : `<span class="text-muted">ID ${p.conductor_id}</span>`}
+                    ? Format.fullName(p.conductor.nombres, p.conductor.apellidos)
+                    : `<span class="text-muted">ID ${p.conductor_id}</span>`}
                             </td>
                             <td class="td-mono">
                                 ${p.vehiculo
-                                    ? p.vehiculo.placa
-                                    : `<span class="text-muted">ID ${p.vehiculo_id}</span>`}
+                    ? p.vehiculo.placa
+                    : `<span class="text-muted">ID ${p.vehiculo_id}</span>`}
                             </td>
                             <td>
                                 ${p.ruta
-                                    ? `${p.ruta.ciudad_origen} -> ${p.ruta.ciudad_destino}`
-                                    : `<span class="text-muted">ID ${p.ruta_id}</span>`}
+                    ? `${p.ruta.ciudad_origen} -> ${p.ruta.ciudad_destino}`
+                    : `<span class="text-muted">ID ${p.ruta_id}</span>`}
                             </td>
                             <td>${Format.datetime(p.fecha_salida, p.hora_salida)}</td>
                             <td>${Format.date(p.fecha_estimada_llegada)}</td>
@@ -359,11 +360,9 @@ async function loadViajes() {
                 </tbody>
             </table>
         </div>`;
-}
-</script>
+        }
+    </script>
 
 </body>
+
 </html>
-
-
-

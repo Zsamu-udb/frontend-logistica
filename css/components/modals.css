@@ -29,7 +29,7 @@
 .modal-sm { max-width:400px; }
 .modal-lg { max-width:680px; }
 
-/* ── Header ───────────────────────────────────────── */
+/* ── El Header ───────────────────────────────────────── */
 .modal-header {
     display:flex; align-items:center;
     justify-content:space-between;
@@ -60,7 +60,7 @@
     color:var(--danger);
 }
 
-/* ── Body / Footer ────────────────────────────────── */
+/* ── Los Body / Footer ────────────────────────────────── */
 .modal-body   { padding:20px 22px; }
 .modal-footer {
     padding:14px 22px;
@@ -69,7 +69,7 @@
     background:rgba(255,255,255,0.01);
 }
 
-/* ── Alert ────────────────────────────────────────── */
+/* ── El Alert ────────────────────────────────────────── */
 .modal-alert {
     padding:10px 13px; border-radius:var(--radius-sm);
     font-size:12px; margin-bottom:16px;
@@ -80,7 +80,7 @@
 .modal-alert.error   { background:var(--danger-bg);  color:var(--danger);  border-color:rgba(255,69,103,0.2); }
 .modal-alert.warning { background:var(--warning-bg); color:var(--warning); border-color:rgba(255,176,32,0.2); }
 
-/* ── Divider ──────────────────────────────────────── */
+/* ── El Divider ──────────────────────────────────────── */
 .divider { height:1px; background:var(--border); margin:16px 0; }
 
 @keyframes overlayIn { from{opacity:0} to{opacity:1} }

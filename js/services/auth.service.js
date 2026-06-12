@@ -1,15 +1,10 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — auth.service.js
-   Comunicación con ms-auth
-   ═══════════════════════════════════════════════════ */
-
 const AuthService = {
 
     _base() { return App.config.apis.auth; },
 
     async login(identificador, contrasena) {
         return await ApiService.post(`${this._base()}/login`, {
-            usuario:    identificador,
+            usuario: identificador,
             contrasena: contrasena,
         });
     },

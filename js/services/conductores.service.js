@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — conductores.service.js
-   Comunicación con ms-conductores
-   ═══════════════════════════════════════════════════ */
-
 const ConductoresService = {
 
     _base() { return App.config.apis.conductores; },

@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — rutas.service.js
-   Comunicación con ms-rutas (rutas)
-   ═══════════════════════════════════════════════════ */
-
 const RutasService = {
 
     _base() { return App.config.apis.rutas; },

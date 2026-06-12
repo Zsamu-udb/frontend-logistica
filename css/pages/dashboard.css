@@ -5,7 +5,7 @@
 }
 .dashboard-grid .col-full { grid-column:1/-1; }
 
-/* ── Welcome banner ───────────────────────────────── */
+/* ── PUES EL BANNER DE BIENVENIDA ───────────────────────────────── */
 .welcome-banner {
     background:var(--bg-surface);
     border:1px solid var(--border);
@@ -45,7 +45,7 @@
 }
 .welcome-date { font-size:11px; color:var(--text-muted); text-align:right; margin-top:2px; }
 
-/* ── Route animation ──────────────────────────────── */
+/* ── ANIMACION RUTA ──────────────────────────────── */
 .route-line {
     height:2px; background:var(--bg-surface3);
     border-radius:2px; overflow:hidden; margin:8px 0;

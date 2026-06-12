@@ -1,8 +1,3 @@
-/* ═══════════════════════════════════════════════════
-   Z-ROUTE — conductores.module.js
-   UI y lógica del módulo de conductores
-   ═══════════════════════════════════════════════════ */
-
 const ConductoresModule = {
 
     _editId: null,
@@ -17,10 +12,10 @@ const ConductoresModule = {
 
     // ─── EVENTOS ──────────────────────────────────
     _initEvents() {
-        document.getElementById('filter-documento')?.addEventListener('input',  () => this.loadTable());
-        document.getElementById('filter-licencia')?.addEventListener('input',   () => this.loadTable());
-        document.getElementById('filter-estado')?.addEventListener('change',    () => this.loadTable());
-        document.getElementById('btn-nuevo')?.addEventListener('click',         () => this.openModal());
+        document.getElementById('filter-documento')?.addEventListener('input', () => this.loadTable());
+        document.getElementById('filter-licencia')?.addEventListener('input', () => this.loadTable());
+        document.getElementById('filter-estado')?.addEventListener('change', () => this.loadTable());
+        document.getElementById('btn-nuevo')?.addEventListener('click', () => this.openModal());
         Modal.initOutsideClick('modal-conductor');
         Modal.initOutsideClick('modal-estado');
     },
@@ -32,8 +27,8 @@ const ConductoresModule = {
 
         const filtros = {
             documento: document.getElementById('filter-documento')?.value.trim() || null,
-            licencia:  document.getElementById('filter-licencia')?.value.trim()  || null,
-            estado:    document.getElementById('filter-estado')?.value            || null,
+            licencia: document.getElementById('filter-licencia')?.value.trim() || null,
+            estado: document.getElementById('filter-estado')?.value || null,
         };
 
         const res = await ConductoresService.getAll(filtros);
@@ -80,12 +75,12 @@ const ConductoresModule = {
     async openModal(id = null) {
         this._editId = id;
 
-        const title   = document.getElementById('modal-conductor-title');
+        const title = document.getElementById('modal-conductor-title');
         const btnSave = document.getElementById('btn-guardar');
         const campoEstado = document.getElementById('campo-estado');
 
         if (id) {
-            title.textContent   = 'Editar Conductor';
+            title.textContent = 'Editar Conductor';
             btnSave.textContent = 'Guardar Cambios';
             campoEstado.classList.remove('hidden');
 
@@ -93,7 +88,7 @@ const ConductoresModule = {
             if (!res?.ok) { Toast.error('No se pudo cargar el conductor.'); return; }
             FormHelper.fill('form-conductor', res.data.data);
         } else {
-            title.textContent   = 'Nuevo Conductor';
+            title.textContent = 'Nuevo Conductor';
             btnSave.textContent = 'Crear Conductor';
             campoEstado.classList.add('hidden');
             FormHelper.reset('form-conductor');
@@ -132,7 +127,7 @@ const ConductoresModule = {
 
     async cambiarEstado(id) {
         const estado = document.getElementById('estado-select').value;
-        const res    = await ConductoresService.cambiarEstado(id, estado);
+        const res = await ConductoresService.cambiarEstado(id, estado);
 
         if (res?.ok) {
             Toast.success('Estado actualizado correctamente.');
